@@ -5,24 +5,18 @@ import { project } from "../data/project";
 <footer class="bg-navy-900 text-moss-100">
   <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
     <div>
-      <div class="flex items-center gap-3 mb-3">
-        <img
-          src="/images/logo-anh-thuan-icon.png"
-          alt={project.distributor}
-          class="h-12 w-12 rounded-lg object-contain bg-white"
-        />
-        <p class="font-display text-white text-lg">{project.distributor}</p>
-      </div>
+      <img
+        src="/images/logo-anh-thuan-full.png"
+        alt={project.distributor}
+        class="h-20 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+      />
       <p class="text-sm text-moss-300 mb-6">{project.distributorNote} dự án {project.name}.</p>
 
-      <div class="flex items-center gap-3 mb-3">
-        <img
-          src="/images/logo-legacy89-icon.png"
-          alt={project.name}
-          class="h-12 w-12 rounded-lg object-contain bg-white"
-        />
-        <p class="font-display text-white text-lg">{project.name}</p>
-      </div>
+      <img
+        src="/images/logo-legacy89-full.png"
+        alt={project.name}
+        class="h-20 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+      />
       <p class="text-sm text-moss-300">Chủ đầu tư dự án: {project.developerName}.</p>
     </div>
 
