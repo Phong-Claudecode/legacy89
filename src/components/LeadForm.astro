@@ -1,0 +1,95 @@
+---
+import { subZones } from "../data/project";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Nhận bảng giá & chính sách mới nhất" } = Astro.props;
+
+const endpoint = import.meta.env.PUBLIC_LEAD_FORM_ENDPOINT as string | undefined;
+---
+
+<form
+  id="lead-form"
+  class="reveal rounded-2xl bg-white border border-moss-100 shadow-sm p-6 md:p-8 flex flex-col gap-3"
+>
+  <h2 class="font-display text-navy-900 text-xl font-semibold mb-1">{title}</h2>
+  <input
+    type="text"
+    name="name"
+    required
+    placeholder="Họ và tên"
+    class="rounded-lg border border-moss-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+  />
+  <input
+    type="tel"
+    name="phone"
+    required
+    placeholder="Số điện thoại"
+    class="rounded-lg border border-moss-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+  />
+  <select
+    name="productType"
+    class="rounded-lg border border-moss-200 px-4 py-2.5 text-sm text-moss-700 focus:outline-none focus:ring-2 focus:ring-amber-500"
+  >
+    <option value="">Loại nhà quan tâm</option>
+    {subZones.map((zone) => (
+      <option value={zone.id}>{zone.name} — {zone.productType}</option>
+    ))}
+  </select>
+  <button
+    type="submit"
+    class="mt-1 rounded-full bg-navy-700 hover:bg-navy-900 hover:scale-[1.02] active:scale-95 transition-all duration-200 text-white font-semibold py-2.5 text-sm disabled:opacity-60"
+  >
+    Gửi yêu cầu tư vấn
+  </button>
+  <p id="lead-form-note" class="text-[11px] text-moss-500">
+    {endpoint
+      ? "Thông tin sẽ được gửi trực tiếp tới đội ngũ tư vấn."
+      : "* Bản demo — form chưa kết nối Google Sheet, sẽ nối ở bước làm form thật."}
+  </p>
+</form>
+
+<script define:vars={{ endpoint }}>
+  const form = document.getElementById("lead-form");
+  const note = document.getElementById("lead-form-note");
+  const submitBtn = form?.querySelector("button[type=submit]");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!endpoint) {
+      if (note) note.textContent = "Đã nhận (demo) — bước làm form thật sẽ gửi dữ liệu này vào Google Sheet.";
+      return;
+    }
+
+    const formData = new FormData(form);
+    const payload = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      productType: formData.get("productType"),
+      sourcePage: window.location.pathname,
+    };
+
+    submitBtn?.setAttribute("disabled", "true");
+    if (note) note.textContent = "Đang gửi...";
+
+    try {
+      // Apps Script không trả CORS header chuẩn trên domain redirect của nó — dùng no-cors
+      // để trình duyệt vẫn gửi được request (ghi vào Sheet thành công), chỉ là JS không đọc được
+      // nội dung phản hồi. Đây là cách làm phổ biến và ổn định khi gọi Apps Script từ web tĩnh.
+      await fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+      });
+      form.reset();
+      if (note) note.textContent = "Đã gửi thành công! Đội ngũ tư vấn sẽ liên hệ trong thời gian sớm nhất.";
+    } catch (err) {
+      if (note) note.textContent = "Gửi chưa thành công, anh/chị vui lòng gọi trực tiếp hotline giúp em.";
+    } finally {
+      submitBtn?.removeAttribute("disabled");
+    }
+  });
+</script>

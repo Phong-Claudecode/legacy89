@@ -1,0 +1,49 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project, faqs } from "../../data/project";
+
+// Chỉ đưa vào schema FAQPage những câu đã có câu trả lời thật —
+// bỏ các câu còn "CẦN XÁC NHẬN" để không đưa thông tin chưa chốt vào kết quả tìm kiếm/AI.
+const confirmedFaqs = faqs.filter((f) => !f.a.includes("CẦN XÁC NHẬN"));
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: confirmedFaqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={`Hỏi đáp về ${project.name} | ${project.distributor}`}
+  description={`Giải đáp các câu hỏi thường gặp về pháp lý, tiến độ, chính sách bán hàng của ${project.name}.`}
+>
+  {confirmedFaqs.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  )}
+
+  <PageHeader crumb="Hỏi đáp" title="Câu hỏi thường gặp" />
+
+  <section class="mx-auto max-w-3xl px-4 py-12 md:py-16">
+    <div>
+      {faqs.map((item, i) => (
+        <details
+          class="reveal hairline-row group py-4 open:pb-4"
+          style={`transition-delay: ${i * 60}ms;`}
+        >
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-semibold text-charcoal text-sm md:text-base">
+            {item.q}
+            <span class="text-moss-400 group-open:rotate-45 transition-transform duration-300 text-lg leading-none">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-moss-700">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand text="Chưa thấy câu trả lời cho thắc mắc của anh/chị? Để lại số điện thoại, đội ngũ tư vấn sẽ giải đáp trực tiếp." />
+</Layout>

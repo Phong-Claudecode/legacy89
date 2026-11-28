@@ -1,0 +1,123 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBottomBar from "../components/MobileBottomBar.astro";
+import { project } from "../data/project";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const isConfirmed = (value: string) => Boolean(value) && !value.includes("CẦN XÁC NHẬN");
+
+// RealEstateAgent — Anh Thuận Land là ĐƠN VỊ PHÂN PHỐI, không ghi là chủ đầu tư.
+// Chỉ đưa vào schema những trường đã có số liệu xác nhận, tránh để "CẦN XÁC NHẬN" lọt vào dữ liệu có cấu trúc.
+const agentSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: project.distributor,
+  description: `${project.distributorNote} dự án ${project.name}, ${project.location}.`,
+  url: Astro.site?.toString(),
+  telephone: project.hotline,
+};
+if (isConfirmed(project.officeAddress)) {
+  agentSchema.address = { "@type": "PostalAddress", streetAddress: project.officeAddress };
+}
+if (isConfirmed(project.email)) {
+  agentSchema.email = project.email;
+}
+
+// GA4 / Meta Pixel / Google Search Console — chỉ nhúng khi đã có mã thật trong biến môi trường (.env), tránh gọi script hỏng ở bản demo.
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID as string | undefined;
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={project.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(agentSchema)} />
+
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", gaId);
+        </script>
+      </>
+    )}
+
+    {metaPixelId && (
+      <script define:vars={{ metaPixelId }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,"script","https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", metaPixelId);
+        fbq("track", "PageView");
+      </script>
+    )}
+  </head>
+  <body class="pb-16 md:pb-0">
+    <div class="bg-amber-600 text-center text-xs text-white py-1.5 px-2">
+      Bản demo giao diện — nội dung bên dưới là <strong>dữ liệu mẫu</strong>, chưa phải thông tin chính thức của dự án
+    </div>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <MobileBottomBar />
+
+    <script>
+      const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

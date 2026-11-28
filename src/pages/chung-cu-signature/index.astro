@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project, apartmentTower as tower } from "../../data/project";
+
+const towers = [
+  { name: "Tòa 1", floors: "CẦN XÁC NHẬN", units: "CẦN XÁC NHẬN căn", unitArea: "CẦN XÁC NHẬN" },
+  { name: "Tòa 2", floors: "CẦN XÁC NHẬN", units: "CẦN XÁC NHẬN căn", unitArea: "CẦN XÁC NHẬN" },
+];
+---
+
+<Layout
+  title={`${tower.name} — Chung cư Legacy 89 | ${project.distributor}`}
+  description={`Thông tin chung cư ${tower.name} (2 tòa) tại ${project.name}, ${project.location}.`}
+>
+  <PageHeader
+    crumb="Chung cư Legacy 89"
+    title={tower.name}
+    lead={`${tower.productType} tại ${project.name}. Thông số chi tiết từng tòa sẽ cập nhật khi có xác nhận từ chủ đầu tư.`}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div class="reveal image-zoom hover-lift aspect-video rounded-2xl bg-moss-100 border border-moss-200 flex items-center justify-center text-sm text-moss-500 text-center px-6 mb-10">
+      <span class="image-zoom-el inline-block">[Ảnh phối cảnh {tower.name} — chờ tư liệu từ chủ đầu tư]</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+      {towers.map((t, i) => (
+        <div class="reveal hover-lift rounded-2xl border border-moss-100 p-6" style={`transition-delay: ${i * 90}ms;`}>
+          <h2 class="font-display text-xl font-semibold text-navy-900 mb-4">{t.name}</h2>
+          <dl class="space-y-2.5 text-sm">
+            <div class="flex justify-between border-b border-moss-100 pb-2">
+              <dt class="text-moss-500">Số tầng</dt>
+              <dd class="font-semibold text-charcoal">{t.floors}</dd>
+            </div>
+            <div class="flex justify-between border-b border-moss-100 pb-2">
+              <dt class="text-moss-500">Số căn</dt>
+              <dd class="font-semibold text-charcoal">{t.units}</dd>
+            </div>
+            <div class="flex justify-between pb-2">
+              <dt class="text-moss-500">Diện tích căn</dt>
+              <dd class="font-semibold text-charcoal">{t.unitArea}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

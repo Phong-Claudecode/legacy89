@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project } from "../../data/project";
+---
+
+<Layout
+  title={`Tin tức dự án ${project.name} | ${project.distributor}`}
+  description={`Cập nhật tin tức, sự kiện mở bán của ${project.name}.`}
+>
+  <PageHeader crumb="Tin tức" title="Tin tức dự án" />
+
+  <section class="mx-auto max-w-3xl px-4 py-16 md:py-20 text-center">
+    <div class="reveal flex flex-col items-center gap-3">
+      <p class="font-display text-xl text-navy-900 font-semibold">Chưa có bài viết nào</p>
+      <p class="text-sm text-moss-600 max-w-md">
+        Tin tức, sự kiện mở bán và cập nhật mới nhất về {project.name} sẽ đăng tại đây. Anh/chị để lại số điện thoại
+        hoặc theo dõi Zalo để không bỏ lỡ thông tin mới.
+      </p>
+      <a
+        href={`https://zalo.me/${project.zalo.replace(/\s/g, "")}`}
+        class="mt-2 inline-flex rounded-full border border-navy-700 text-navy-700 hover:bg-navy-50 transition-colors duration-200 px-5 py-2.5 text-sm font-semibold"
+      >
+        Theo dõi qua Zalo
+      </a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

@@ -1,0 +1,81 @@
+# Thông tin dự án Legacy 89 — nguồn dữ liệu duy nhất cho web
+
+Quy tắc: mọi số liệu đưa lên web phải lấy từ file này. Chỗ nào ghi `[CẦN XÁC NHẬN]` thì trên web cũng phải để `[CẦN XÁC NHẬN]`, không tự suy đoán hay làm tròn số.
+
+Cập nhật lần cuối: 2026-11-28
+
+## 1. Thông tin chung
+- Tên dự án: Legacy 89
+- Vị trí: Mỹ Hào, Hưng Yên (mặt đường Lê Quý Quỳnh, gần vòng xoay trung tâm — [CẦN XÁC NHẬN] địa chỉ chính xác)
+- Chủ đầu tư chính: Công ty Cổ phần Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC) *(nguồn ngoài, xem mục 11 — CHƯA chốt trực tiếp với chủ đầu tư)*
+- Đơn vị phân phối: Anh Thuận Land / Anh Thuận Group — đã mua lại 200 lô trong dự án, toàn quyền bán hàng, xây dựng, ra sổ và bàn giao cho khách hàng như một chủ đầu tư độc lập đối với 200 lô này
+- Vai trò ghi trên web: luôn ghi **"Anh Thuận Land — đơn vị phân phối"**, không ghi "chủ đầu tư" hay "website chính thức chủ đầu tư" khi chưa được chủ đầu tư chính ủy quyền bằng văn bản
+- Quy mô dự án: 9,3 ha / 93.090 m² *(nguồn ngoài, mục 11 — khớp với số đã dùng tạm trong demo trước đó)*
+- Loại hình: khu đô thị hỗn hợp — liền kề, shophouse, biệt thự song lập, 2 tòa chung cư, trung tâm thương mại *(nguồn ngoài, mục 11)*
+- Bàn giao dự kiến (toàn dự án): Quý 4/2027 – Quý 1/2028 *(nguồn ngoài, mục 11)*
+- Pháp lý đất chung: đất ở, sở hữu lâu dài *(nguồn ngoài, mục 11 — KHÔNG dùng thay cho văn bản pháp lý cụ thể ở mục 5)*
+
+## 2. Các phân khu / loại sản phẩm
+Tên gọi theo cách thị trường đang gọi cho dự án Legacy 89 *(nguồn ngoài, mục 11)*. **CHƯA xác nhận 200 lô của Anh Thuận Land nằm ở phân khu nào trong số này** — cần hỏi lại chủ đầu tư, nếu phân khu nào không thuộc 200 lô thì bỏ khỏi web (sửa trong `src/data/project.ts`, mảng `subZones`).
+
+| Phân khu | Loại nhà | Diện tích | Mặt tiền | Số tầng | Ghi chú |
+|---|---|---|---|---|---|
+| The Elite Collection | Shophouse | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | |
+| The Greenia Collection | Liền kề | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | |
+| The Signature Collection | Shopvilla | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | |
+| Biệt thự song lập | Biệt thự | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | [CẦN XÁC NHẬN] | 22 căn theo nguồn ngoài, chưa xác nhận |
+
+## 3. Chung cư Legacy 89 (2 tòa)
+Không nằm trong "4 phân khu chính" theo quy hoạch tham khảo *(nguồn ngoài, mục 11)*.
+- Tòa 1: [CẦN XÁC NHẬN] số tầng, số căn, diện tích căn
+- Tòa 2: [CẦN XÁC NHẬN]
+
+## 4. Tiện ích
+Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích cụ thể:
+- Hồ cảnh quan (Whispering Lake), Vườn/công viên trung tâm (Four Seasons Garden), Trung tâm thương mại, Khu vui chơi trẻ em (Rainbow Kids Zone), Khu thể thao ngoài trời (Elite Outdoor Sports Arena), Câu lạc bộ cộng đồng (Club House)
+- Tiện ích ngoại khu lân cận: chợ Bao Bì 0,3km, Bệnh viện Đa khoa Phố Nối 0,6km, KCN Thăng Long & Phố Nối B 1,5km, trung tâm Hà Nội ~30km *(nguồn ngoài, mục 11 — đo lại khi có địa chỉ chính xác)*
+
+## 5. Pháp lý
+- Văn bản chấp thuận chủ trương đầu tư: [CẦN XÁC NHẬN số hiệu, ngày, cơ quan ban hành]
+- Quyết định giao đất: [CẦN XÁC NHẬN]
+- Giấy phép xây dựng: [CẦN XÁC NHẬN]
+- Văn bản đủ điều kiện bán hàng: [CẦN XÁC NHẬN]
+
+## 6. Chính sách bán hàng & tiến độ thanh toán
+- Chính sách hiện hành: [CẦN XÁC NHẬN], ngày áp dụng: [CẦN XÁC NHẬN]
+- Tiến độ thanh toán: [CẦN XÁC NHẬN]
+- Bàn giao dự kiến: [CẦN XÁC NHẬN]
+
+## 7. Tiến độ thi công
+- Cập nhật mới nhất ngày: [CẦN XÁC NHẬN] — mô tả: [CẦN XÁC NHẬN]
+
+## 8. Thông tin liên hệ & thương hiệu (dùng giống nhau tuyệt đối trên web, Google Maps, fanpage)
+- Tên hiển thị: Anh Thuận Land (thuộc Anh Thuận Group)
+- Địa chỉ văn phòng: [CẦN XÁC NHẬN]
+- Hotline: [CẦN XÁC NHẬN]
+- Zalo: [CẦN XÁC NHẬN]
+- Email: [CẦN XÁC NHẬN]
+- Tagline công ty (theo logo): "Cùng Chia Sẻ - Cùng Thành Công"
+
+## 9. Quyết định kỹ thuật & thương hiệu đã chốt (27/11/2026)
+- Màu sắc: kết hợp — nền/khối lớn xanh rêu đậm + vàng champagne + trắng ngà; thương hiệu (logo, nút CTA chính, thanh điều hướng) dùng navy + cam theo bộ nhận diện Anh Thuận Group
+- Font: tiêu đề Noto Serif Display, nội dung Be Vietnam Pro
+- Tên miền: đã mua — **legacy89.vn** (chốt ngày 28/11/2026)
+- Nền tảng: Astro + Tailwind
+- Deploy: Cloudflare Pages, dùng chung tài khoản Cloudflare đang chạy cho dự án nhaoxahoi.id.vn, domain mới tách riêng — không phát sinh phí ngoài tiền domain
+- Mặt bằng tương tác: dựng từ ảnh phối cảnh toàn khu gốc (không dùng AI vẽ thêm), thay cho tour 360
+- Form thu lead: gửi qua Google Apps Script về Google Sheet, không cần backend riêng
+
+## 10. Đo lường & tài khoản kỹ thuật (28/11/2026)
+- Google Analytics 4: đã tạo, Measurement ID `G-JEFFZ10H2Y` (lưu trong `.env`, không public code)
+- Meta Pixel: đã tạo, ID `1910663133403326` (lưu trong `.env`)
+- Tài khoản Google dùng để dựng Google Apps Script nhận lead: ngphongbn@gmail.com
+- Google Search Console: chưa xác minh được vì cần domain đã online — làm sau khi deploy
+- Google Apps Script nhận lead: đã triển khai (Google Sheet "Leads Legacy 89" trong tài khoản ngphongbn@gmail.com), URL Web App lưu trong `.env` (`PUBLIC_LEAD_FORM_ENDPOINT`)
+
+## 11. Nguồn tham khảo ngoài — CHƯA xác nhận chính thức (28/11/2026)
+- Nguồn: https://legacy89hungyen.com.vn/ — anh Phong cung cấp, nói là "đối tác khá uy tín".
+- Kiểm tra cho thấy đây là **trang web môi giới/rao dự án tổng hợp** (cuối trang liệt kê hơn 80 dự án bất động sản khác nhau), dòng chữ "Thông Tin Chính Thức Từ Chủ Đầu Tư" nhiều khả năng chỉ là mẫu quảng cáo chung, không hẳn là chủ đầu tư tự vận hành trang này.
+- Giá bán ghi trong trang mâu thuẫn nội bộ (mô tả từng loại hình ghi giá cụ thể, nhưng bảng giá chính thức ngay dưới lại ghi "Đang cập nhật") → **không dùng giá bán, số lượng từng loại chi tiết, chính sách ưu đãi từ nguồn này.**
+- Đã thống nhất với anh Phong (28/11/2026): chỉ lấy các thông tin mô tả chung về dự án (tên chủ đầu tư, quy mô, loại hình, tên phân khu, tiện ích, khoảng cách liên kết vùng) để đưa lên web tạm thời, viết lại bằng văn phong riêng — không copy nguyên văn/ảnh. Giá, chính sách, pháp lý, diện tích từng lô cụ thể vẫn giữ `CẦN XÁC NHẬN`.
+- **Việc cần làm tuần tới**: anh Phong làm việc trực tiếp với chủ đầu tư, xác nhận lại toàn bộ số liệu ở mục 11 này (đặc biệt là tên chủ đầu tư và phân khu nào thuộc 200 lô của Anh Thuận Land), sau đó cập nhật lại `src/data/project.ts` và xoá ghi chú "nguồn ngoài" trong file này.

@@ -1,0 +1,36 @@
+---
+import { legalDocs, progressUpdate } from "../../data/project";
+---
+
+<section class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 md:gap-16">
+  <div>
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Danh mục văn bản pháp lý</h2>
+    <ul>
+      {legalDocs.map((doc, i) => (
+        <li
+          class="reveal hairline-row py-3.5 px-3 rounded-lg hover:bg-moss-50"
+          style={`transition-delay: ${i * 60}ms;`}
+        >
+          <p class="font-semibold text-charcoal text-sm md:text-base">{doc.name}</p>
+          <p class="text-moss-600 text-xs mt-0.5">{doc.ref}</p>
+        </li>
+      ))}
+    </ul>
+    <a href="/phap-ly" class="link-underline inline-block mt-4 text-sm font-semibold text-navy-700 hover:text-navy-900">
+      Xem đầy đủ văn bản pháp lý
+    </a>
+  </div>
+
+  <div class="reveal" style="transition-delay: 120ms;">
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Tiến độ thi công mới nhất</h2>
+    <div class="hover-lift image-zoom aspect-video rounded-xl bg-moss-100 overflow-hidden flex items-center justify-center text-sm text-moss-500 text-center px-6">
+      <span class="image-zoom-el inline-block">
+        [Ảnh công trường mới nhất — cập nhật ngày {progressUpdate.date}]
+      </span>
+    </div>
+    <p class="text-sm text-moss-600 mt-3">{progressUpdate.note}</p>
+    <a href="/tien-do" class="link-underline inline-block mt-2 text-sm font-semibold text-navy-700 hover:text-navy-900">
+      Xem toàn bộ ảnh tiến độ
+    </a>
+  </div>
+</section>

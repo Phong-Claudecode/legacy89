@@ -1,0 +1,30 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project, progressUpdate } from "../../data/project";
+---
+
+<Layout
+  title={`Tiến độ thi công ${project.name} | ${project.distributor}`}
+  description={`Cập nhật tiến độ thi công mới nhất của ${project.name} tại ${project.location}.`}
+>
+  <PageHeader
+    crumb="Tiến độ"
+    title="Tiến độ thi công"
+    lead="Ảnh/video công trường sẽ cập nhật định kỳ ngay khi có tư liệu mới từ chủ đầu tư."
+  />
+
+  <section class="mx-auto max-w-4xl px-4 py-12 md:py-16">
+    <div class="reveal hover-lift image-zoom aspect-video rounded-2xl bg-moss-100 border border-moss-200 flex items-center justify-center text-sm text-moss-500 text-center px-6">
+      <span class="image-zoom-el inline-block">
+        [Ảnh/video công trường mới nhất — cập nhật ngày {progressUpdate.date}]
+      </span>
+    </div>
+    <p class="reveal text-sm md:text-base text-moss-700 mt-4" style="transition-delay: 90ms;">
+      {progressUpdate.note}
+    </p>
+  </section>
+
+  <CtaBand />
+</Layout>

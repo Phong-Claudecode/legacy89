@@ -1,0 +1,27 @@
+---
+import { amenities } from "../../data/project";
+---
+
+<section class="bg-champagne-100/50">
+  <div class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div class="reveal">
+      <h2 class="section-mark font-display text-2xl md:text-3xl font-semibold text-navy-900 mb-6">
+        Hệ tiện ích nội khu
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-2 md:gap-x-10">
+      {amenities.map((item, i) => (
+        <div
+          class:list={[
+            "reveal flex items-baseline justify-between gap-4 py-3.5 px-3 border-moss-100 rounded-lg hover:bg-white/70",
+            i === 0 ? "border-t-0" : i === 1 ? "border-t md:border-t-0" : "border-t",
+          ]}
+          style={`transition-delay: ${i * 60}ms;`}
+        >
+          <span class="text-sm md:text-base text-moss-800">{item.label}</span>
+          <span class="font-display text-navy-900 font-semibold text-right shrink-0">{item.value}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

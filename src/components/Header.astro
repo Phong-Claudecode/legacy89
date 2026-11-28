@@ -1,0 +1,63 @@
+---
+import { project } from "../data/project";
+
+const navItems = [
+  { href: "/vi-tri", label: "Vị trí" },
+  { href: "/mat-bang-san-pham", label: "Mặt bằng" },
+  { href: "/tien-ich", label: "Tiện ích" },
+  { href: "/phap-ly", label: "Pháp lý" },
+  { href: "/tien-do", label: "Tiến độ" },
+  { href: "/hoi-dap", label: "Hỏi đáp" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header id="site-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-moss-100 transition-shadow duration-300">
+  <div class="mx-auto max-w-6xl flex items-center justify-between gap-3 px-4 py-2.5">
+    <a href="/" class="flex items-center gap-2 shrink-0 group">
+      <img
+        src="/images/logo-anh-thuan.jpg"
+        alt="Anh Thuận Group"
+        class="h-9 w-9 rounded object-cover transition-transform duration-300 group-hover:scale-110"
+      />
+      <div class="leading-tight">
+        <p class="font-display text-navy-900 text-sm font-semibold">{project.name}</p>
+        <p class="text-[11px] text-moss-700">{project.distributorNote}</p>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-5 text-sm text-charcoal">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={currentPath === item.href ? "page" : undefined}
+          class:list={[
+            "link-underline py-1",
+            currentPath === item.href ? "text-navy-900 font-semibold" : "hover:text-moss-700",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="/bang-gia-chinh-sach"
+      class="shrink-0 rounded-full bg-navy-700 px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-navy-900 hover:scale-105 active:scale-95 transition-all duration-200"
+    >
+      Nhận bảng giá
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header");
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("shadow-md", window.scrollY > 8);
+    header.classList.toggle("shadow-moss-900/5", window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

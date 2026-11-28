@@ -1,0 +1,47 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project, distances } from "../../data/project";
+---
+
+<Layout
+  title={`Vị trí dự án ${project.name} — ${project.location} | ${project.distributor}`}
+  description={`Vị trí ${project.name} tại ${project.location} và khoảng cách tới các điểm kết nối quan trọng trong khu vực.`}
+>
+  <PageHeader
+    crumb="Vị trí"
+    title={`Vị trí ${project.name}`}
+    lead={`${project.name} tọa lạc tại ${project.location}. Địa chỉ chính xác và bản đồ quy hoạch sẽ cập nhật khi có xác nhận từ chủ đầu tư.`}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+    <div class="reveal">
+      <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">
+        Kết nối vùng kinh tế trọng điểm Mỹ Hào
+      </h2>
+      <ul>
+        {distances.map((d) => (
+          <li class="flex justify-between border-b border-moss-100 py-2.5 text-sm md:text-base text-moss-800 transition-colors hover:border-amber-400">
+            <span>{d.place}</span>
+            <span class="font-semibold text-navy-900">{d.value}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="text-xs text-moss-500 mt-4">
+        * Khoảng cách sẽ đo lại chính xác trên bản đồ khi có địa chỉ chính thức của dự án.
+      </p>
+    </div>
+
+    <div
+      class="reveal hover-lift image-zoom aspect-[4/3] rounded-2xl bg-moss-100 border border-moss-200 flex items-center justify-center text-center text-sm text-moss-500 px-6"
+      style="transition-delay: 120ms;"
+    >
+      <span class="image-zoom-el inline-block">
+        [Bản đồ vị trí dự án — sẽ dựng khi có tọa độ chính xác từ chủ đầu tư]
+      </span>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

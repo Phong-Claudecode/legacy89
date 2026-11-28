@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Noto Serif Display", "Noto Serif", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+
+  /* Xanh rêu đậm — nền/khối lớn, cảm giác sang trọng BĐS cao cấp */
+  --color-moss-50: #eef0e9;
+  --color-moss-100: #dbe0cd;
+  --color-moss-200: #b8c2a1;
+  --color-moss-300: #94a378;
+  --color-moss-400: #78895d;
+  --color-moss-500: #5c6b48;
+  --color-moss-600: #4c593d;
+  --color-moss-700: #3c4632;
+  --color-moss-800: #2d3526;
+  --color-moss-900: #1f2519;
+
+  /* Vàng champagne — điểm nhấn sang trọng */
+  --color-champagne-100: #f6edd8;
+  --color-champagne-300: #e4cd97;
+  --color-champagne-500: #c8a873;
+  --color-champagne-600: #b6945a;
+
+  /* Trắng ngà — nền sáng */
+  --color-ivory: #faf6ef;
+
+  /* Navy + cam — thương hiệu Anh Thuận Group (lấy từ logo) */
+  --color-navy-50: #eef2f7;
+  --color-navy-400: #2a4a70;
+  --color-navy-500: #15345c;
+  --color-navy-700: #0a2444;
+  --color-navy-900: #061833;
+
+  --color-amber-500: #d9862e;
+  --color-amber-600: #c87828;
+  --color-amber-700: #a8631f;
+
+  --color-charcoal: #35332e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  /* Cuộn tới đâu, hiện dần tới đó */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hiện ngay khi tải trang — dùng cho khối mở đầu (hero) */
+  .fade-up {
+    animation: fade-up 0.8s ease both;
+  }
+
+  /* Khối nổi lên khi rê chuột */
+  .hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgb(10 36 68 / 0.25);
+  }
+
+  /* Khi 1 khối vừa cuộn-hiện vừa có hiệu ứng hover: gộp transition để không bị ghi đè nhau */
+  .reveal.hover-lift {
+    transition: opacity 0.6s ease, transform 0.5s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Gạch chân chạy ra khi rê chuột (menu, link trong bài) */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1.5px;
+    width: 0%;
+    background-color: var(--color-amber-600);
+    transition: width 0.25s ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Vạch cam mỏng đứng trước tiêu đề — thiết bị nhận diện riêng thay cho nhãn chữ hoa lặp lại ở mọi mục */
+  .section-mark {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .section-mark::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    bottom: 0.12em;
+    width: 3px;
+    background-color: var(--color-amber-600);
+  }
+
+  /* Hàng danh sách phân tách bằng gạch mỏng — thay cho khung bo góc + đổ bóng lặp lại ở mọi khối */
+  .hairline-row {
+    border-top: 1px solid var(--color-moss-100);
+  }
+  .hairline-row:first-child {
+    border-top: none;
+  }
+
+  /* Phóng to ảnh khi rê chuột — chỉ gắn vào ảnh thật, không gắn vào khối trang trí */
+  .image-zoom {
+    overflow: hidden;
+  }
+  .image-zoom .image-zoom-el {
+    transition: transform 0.5s ease;
+  }
+  .image-zoom:hover .image-zoom-el {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift-glow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate(3%, 4%) scale(1.08);
+    opacity: 0.28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .fade-up,
+  .animate-drift {
+    animation: none;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+  .image-zoom:hover .image-zoom-el {
+    transform: none;
+  }
+}

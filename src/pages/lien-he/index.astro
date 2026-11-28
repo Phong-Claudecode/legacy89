@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import LeadForm from "../../components/LeadForm.astro";
+import { project } from "../../data/project";
+---
+
+<Layout
+  title={`Liên hệ ${project.distributor} — ${project.name} | ${project.distributor}`}
+  description={`Thông tin liên hệ ${project.distributor}, đơn vị phân phối dự án ${project.name}.`}
+>
+  <PageHeader crumb="Liên hệ" title="Liên hệ tư vấn" />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+    <div class="reveal">
+      <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">{project.distributor}</h2>
+      <dl class="space-y-3 text-sm md:text-base">
+        <div class="hairline-row py-3 flex justify-between gap-4">
+          <dt class="text-moss-500">Hotline</dt>
+          <dd class="font-semibold text-charcoal">{project.hotline}</dd>
+        </div>
+        <div class="hairline-row py-3 flex justify-between gap-4">
+          <dt class="text-moss-500">Zalo</dt>
+          <dd class="font-semibold text-charcoal">{project.zalo}</dd>
+        </div>
+        <div class="hairline-row py-3 flex justify-between gap-4">
+          <dt class="text-moss-500">Email</dt>
+          <dd class="font-semibold text-charcoal">{project.email}</dd>
+        </div>
+        <div class="hairline-row py-3 flex justify-between gap-4">
+          <dt class="text-moss-500">Địa chỉ văn phòng</dt>
+          <dd class="font-semibold text-charcoal text-right">{project.officeAddress}</dd>
+        </div>
+        <div class="hairline-row py-3 flex justify-between gap-4">
+          <dt class="text-moss-500">Giờ làm việc</dt>
+          <dd class="font-semibold text-charcoal">{project.workingHours}</dd>
+        </div>
+      </dl>
+      <p class="text-xs text-moss-500 mt-4">
+        {project.distributorNote} dự án {project.name}.
+      </p>
+    </div>
+
+    <div>
+      <LeadForm title="Gửi yêu cầu tư vấn" />
+    </div>
+  </section>
+</Layout>

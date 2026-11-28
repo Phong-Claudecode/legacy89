@@ -1,0 +1,47 @@
+---
+import { project } from "../data/project";
+---
+
+<footer class="bg-navy-900 text-moss-100">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <img
+          src="/images/logo-anh-thuan.jpg"
+          alt="Anh Thuận Group"
+          class="h-9 w-9 rounded object-cover"
+        />
+        <p class="font-display text-white text-base">{project.distributor}</p>
+      </div>
+      <p class="text-sm text-moss-300">{project.distributorNote} dự án {project.name}.</p>
+    </div>
+
+    <div class="text-sm">
+      <p class="text-white font-semibold mb-2">Liên hệ</p>
+      <p>Hotline: {project.hotline}</p>
+      <p>Zalo: {project.zalo}</p>
+      <p>Địa chỉ văn phòng: {project.officeAddress}</p>
+    </div>
+
+    <div class="text-sm">
+      <p class="text-white font-semibold mb-2">Liên kết</p>
+      <nav class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+        <a href="/vi-tri" class="hover:text-champagne-300">Vị trí</a>
+        <a href="/mat-bang-san-pham" class="hover:text-champagne-300">Mặt bằng</a>
+        <a href="/tien-ich" class="hover:text-champagne-300">Tiện ích</a>
+        <a href="/phap-ly" class="hover:text-champagne-300">Pháp lý</a>
+        <a href="/bang-gia-chinh-sach" class="hover:text-champagne-300">Bảng giá</a>
+        <a href="/tien-do" class="hover:text-champagne-300">Tiến độ</a>
+        <a href="/hoi-dap" class="hover:text-champagne-300">Hỏi đáp</a>
+        <a href="/tin-tuc" class="hover:text-champagne-300">Tin tức</a>
+        <a href="/lien-he" class="hover:text-champagne-300">Liên hệ</a>
+      </nav>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-moss-300">
+      Thông tin trên trang mang tính chất tham khảo, căn cứ theo hợp đồng mua bán và văn bản pháp
+      lý chính thức của dự án.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,94 @@
+---
+import { subZones } from "../../data/project";
+---
+
+<section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+  <div class="reveal">
+    <h2 class="section-mark font-display text-2xl md:text-3xl font-semibold text-navy-900 mb-2">
+      4 phân khu của Legacy 89
+    </h2>
+    <p class="text-xs text-moss-500 mb-6">
+      Thông tin mô tả tổng thể dự án — phần cụ thể thuộc 200 lô do Anh Thuận Land phân phối đang được xác nhận lại với chủ đầu tư.
+    </p>
+  </div>
+
+  <div class="flex flex-wrap gap-2 mb-8 border-b border-moss-100" id="zone-tabs">
+    {subZones.map((zone, i) => (
+      <button
+        type="button"
+        data-zone={zone.id}
+        class:list={[
+          "zone-tab -mb-px px-4 py-2.5 text-sm font-medium border-b-2 transition-all duration-200 hover:scale-105 active:scale-95",
+          i === 0
+            ? "border-amber-600 text-navy-900"
+            : "border-transparent text-moss-500 hover:text-navy-700",
+        ]}
+      >
+        {zone.name}
+      </button>
+    ))}
+  </div>
+
+  <div id="zone-panels">
+    {subZones.map((zone, i) => (
+      <div data-zone-panel={zone.id} class:list={["zone-panel", i !== 0 && "hidden"]}>
+        <div class="reveal hover-lift grid md:grid-cols-2 gap-8 md:gap-12 items-center rounded-2xl border border-moss-100 p-5 md:p-8">
+          <div class="image-zoom aspect-[4/3] rounded-xl bg-moss-100 overflow-hidden flex items-center justify-center text-sm text-moss-500 text-center px-4">
+            <span class="image-zoom-el inline-block">
+              [Ảnh phân khu {zone.name} — chờ tư liệu]
+            </span>
+          </div>
+          <div>
+            <p class="text-amber-700 text-sm font-medium mb-1">{zone.productType}</p>
+            <h3 class="font-display text-2xl font-semibold text-navy-900 mb-4">{zone.name}</h3>
+            <dl class="grid grid-cols-3 gap-3 text-sm mb-6 border-t border-moss-100 pt-4">
+              <div>
+                <dt class="text-moss-500 text-xs">Diện tích</dt>
+                <dd class="font-semibold text-charcoal mt-0.5">{zone.area}</dd>
+              </div>
+              <div>
+                <dt class="text-moss-500 text-xs">Mặt tiền</dt>
+                <dd class="font-semibold text-charcoal mt-0.5">{zone.frontage}</dd>
+              </div>
+              <div>
+                <dt class="text-moss-500 text-xs">Số tầng</dt>
+                <dd class="font-semibold text-charcoal mt-0.5">{zone.floors}</dd>
+              </div>
+            </dl>
+            <div class="flex gap-2">
+              <a href="/mat-bang-san-pham" class="rounded-full border border-navy-700 text-navy-700 text-sm font-semibold px-4 py-2 hover:bg-navy-50 hover:scale-105 active:scale-95 transition-all duration-200">
+                Xem mặt bằng
+              </a>
+              <a href="#nhan-bang-gia" class="rounded-full bg-amber-600 hover:bg-amber-700 hover:scale-105 active:scale-95 transition-all duration-200 text-white text-sm font-semibold px-4 py-2">
+                Nhận bảng giá
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".zone-tab");
+  const panels = document.querySelectorAll<HTMLElement>("[data-zone-panel]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.zone;
+      tabs.forEach((t) => {
+        const active = t.dataset.zone === target;
+        t.classList.toggle("border-amber-600", active);
+        t.classList.toggle("text-navy-900", active);
+        t.classList.toggle("border-transparent", !active);
+        t.classList.toggle("text-moss-500", !active);
+      });
+      panels.forEach((p) => {
+        const show = p.dataset.zonePanel === target;
+        p.classList.toggle("hidden", !show);
+        if (show) p.querySelector(".reveal")?.classList.add("is-visible");
+      });
+    });
+  });
+</script>

@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import LeadForm from "../../components/LeadForm.astro";
+import { project, currentOffer, paymentProgress } from "../../data/project";
+---
+
+<Layout
+  title={`Bảng giá & chính sách ${project.name} | ${project.distributor}`}
+  description={`Nhận bảng giá chi tiết và chính sách bán hàng mới nhất của ${project.name} từ ${project.distributor}.`}
+>
+  <PageHeader
+    crumb="Bảng giá & chính sách"
+    title="Bảng giá & chính sách bán hàng"
+    lead="Bảng giá chi tiết từng lô/căn chỉ gửi trực tiếp qua tư vấn sau khi để lại thông tin, nhằm đảm bảo anh/chị nhận đúng chính sách áp dụng tại thời điểm liên hệ."
+  />
+
+  <section id="nhan-bang-gia" class="mx-auto max-w-6xl px-4 py-12 md:py-16 scroll-mt-20 grid md:grid-cols-2 gap-8 items-start">
+    <div class="flex flex-col gap-8">
+      <div class="reveal rounded-2xl bg-moss-50 border border-moss-100 p-6 md:p-8">
+        <h2 class="section-mark font-display text-navy-900 text-lg font-semibold mb-3">
+          {currentOffer.title}
+        </h2>
+        <ul>
+          {currentOffer.lines.map((line) => (
+            <li class="hairline-row py-2.5 text-sm md:text-base text-moss-800">{line}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="reveal" style="transition-delay: 90ms;">
+        <h2 class="section-mark font-display text-navy-900 text-lg font-semibold mb-4">Tiến độ thanh toán</h2>
+        <ol class="space-y-3">
+          {paymentProgress.map((p, i) => (
+            <li class="hairline-row py-3 flex gap-3 text-sm">
+              <span class="font-display text-amber-600 font-semibold shrink-0">{i + 1}</span>
+              <div>
+                <p class="font-semibold text-charcoal">{p.step}</p>
+                <p class="text-moss-600 text-xs mt-0.5">{p.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <div style="animation-delay: 150ms;">
+      <LeadForm title="Nhận bảng giá chi tiết" />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,24 @@
+---
+import { project } from "../../data/project";
+---
+
+<section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+  <div class="reveal hover-lift rounded-2xl bg-navy-700 text-white p-6 md:p-10 grid md:grid-cols-[auto_1fr] gap-6 items-center">
+    <img
+      src="/images/logo-anh-thuan.jpg"
+      alt={project.distributor}
+      class="h-20 w-20 rounded-xl object-cover bg-white p-1 mx-auto md:mx-0"
+    />
+    <div>
+      <p class="text-champagne-300 text-xs font-semibold uppercase tracking-wide mb-1">
+        Về đơn vị phân phối
+      </p>
+      <h2 class="font-display text-xl md:text-2xl font-semibold mb-2">{project.distributor}</h2>
+      <p class="text-sm text-moss-100 max-w-2xl">
+        {project.distributorNote} dự án {project.name} — đã mua lại 200 lô trong dự án và có toàn
+        quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách hàng. Văn phòng tại Mỹ Hào, đội ngũ tư
+        vấn trực tiếp hỗ trợ khách hàng từ A-Z.
+      </p>
+    </div>
+  </div>
+</section>
