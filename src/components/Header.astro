@@ -15,22 +15,20 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 <header id="site-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-moss-100 transition-shadow duration-300">
   <div class="mx-auto max-w-6xl flex items-center gap-3 md:gap-5 px-4 py-2.5">
-    <div class="flex items-center gap-3 md:gap-4 min-w-0">
+    <div class="flex items-center gap-3 md:gap-4 min-w-0 py-1.5">
       <a href="/" class="shrink-0" title={`${project.distributor} — ${project.distributorRole}`}>
         <img
-          src="/images/logo-anh-thuan-icon.png"
-          alt={project.distributor}
-          class="h-11 w-11 rounded-lg object-contain bg-white"
+          src="/images/logo-anh-thuan-full.png"
+          alt={`${project.distributor} — ${project.distributorRole}`}
+          class="h-14 w-auto object-contain"
         />
       </a>
 
-      <span class="text-moss-300 font-display">×</span>
-
       <a href="/phap-ly" class="shrink-0" title={`${project.developerShortName} — ${project.developerRole}`}>
         <img
-          src="/images/logo-legacy89-icon.png"
-          alt={project.developerShortName}
-          class="h-11 w-11 rounded-lg object-contain bg-white"
+          src="/images/logo-legacy89-full.png"
+          alt={`${project.developerShortName} — ${project.developerRole}`}
+          class="h-14 w-auto object-contain"
         />
       </a>
     </div>
