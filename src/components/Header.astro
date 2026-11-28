@@ -18,9 +18,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     <div class="flex items-center gap-3 md:gap-4 min-w-0">
       <a href="/" class="flex items-center gap-2 shrink-0 min-w-0">
         <img
-          src="/images/logo-anh-thuan.jpg"
+          src="/images/logo-anh-thuan-icon.png"
           alt={project.distributor}
-          class="h-9 w-9 rounded object-cover shrink-0"
+          class="h-11 w-11 rounded-lg object-contain bg-white shrink-0"
         />
         <div class="leading-tight hidden sm:block">
           <p class="font-display text-navy-900 text-sm font-semibold">{project.distributor}</p>
@@ -32,9 +32,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
       <a href="/phap-ly" class="flex items-center gap-2 shrink-0 min-w-0">
         <img
-          src="/images/logo-legacy89.png"
+          src="/images/logo-legacy89-icon.png"
           alt={project.developerShortName}
-          class="h-9 w-9 rounded bg-white object-cover p-0.5 shrink-0"
+          class="h-11 w-11 rounded-lg object-contain bg-white shrink-0"
         />
         <div class="leading-tight hidden sm:block">
           <p class="font-display text-navy-900 text-sm font-semibold">{project.developerShortName}</p>
