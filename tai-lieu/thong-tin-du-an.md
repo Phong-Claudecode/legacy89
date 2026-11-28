@@ -90,5 +90,5 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 
 ## 13. Đổi tên hiển thị & bố cục header (28/11/2026)
 - Đổi toàn bộ tên hiển thị trên web từ **"Anh Thuận Land"** sang **"Anh Thuận Group"** (code: `project.distributor`), áp dụng đồng bộ mọi nơi.
-- Header trang chủ đổi bố cục thành 3 khối: (1) logo + "Anh Thuận Group" + dòng vai trò "Đơn vị phát triển & phân phối", (2) logo (placeholder, chưa có file thật) + "Hưng Hải" + dòng vai trò "Chủ đầu tư dự án", (3) nút "Nhận bảng giá" — thể hiện rõ 2 đơn vị đồng hành.
-- Logo thật của Hưng Hải (chủ đầu tư) **chưa có** — đang dùng khối chữ "Logo CĐT" thay thế ở header, khối giới thiệu trang chủ và footer. Khi có file logo thật, thay vào `public/images/` và cập nhật 3 chỗ này.
+- Header trang chủ đổi bố cục thành 3 khối: (1) logo + "Anh Thuận Group" + dòng vai trò "Đơn vị phát triển & phân phối", (2) logo + "Hưng Hải" + dòng vai trò "Chủ đầu tư dự án", (3) nút "Nhận bảng giá" — thể hiện rõ 2 đơn vị đồng hành.
+- Logo thật của Hưng Hải (chủ đầu tư) **chưa có** — anh Phong đã gửi logo dự án Legacy 89 (`public/images/logo-legacy89.png`) để dùng tạm thay cho logo Hưng Hải ở header và khối giới thiệu trang chủ (AboutDistributor), tới khi có logo thật của Hưng Hải. Footer vẫn dùng logo Legacy 89 cho đúng khối tên dự án (không đổi).

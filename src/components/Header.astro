@@ -31,9 +31,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       <span class="hidden sm:inline text-moss-300 font-display">×</span>
 
       <a href="/phap-ly" class="flex items-center gap-2 shrink-0 min-w-0">
-        <div class="h-9 w-9 rounded bg-moss-700 flex items-center justify-center text-[8px] text-moss-100 text-center leading-none shrink-0">
-          Logo CĐT
-        </div>
+        <img
+          src="/images/logo-legacy89.png"
+          alt={project.developerShortName}
+          class="h-9 w-9 rounded bg-white object-cover p-0.5 shrink-0"
+        />
         <div class="leading-tight hidden sm:block">
           <p class="font-display text-navy-900 text-sm font-semibold">{project.developerShortName}</p>
           <p class="text-[11px] text-moss-700">{project.developerRole}</p>
