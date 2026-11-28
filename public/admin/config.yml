@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: Phong-Claudecode/legacy89
+  branch: main
+  base_url: https://legacy89.vn
+  auth_endpoint: api/auth
+
+media_folder: "public/images/tin-tuc"
+public_folder: "/images/tin-tuc"
+
+collections:
+  - name: "tin-tuc"
+    label: "Tin tức"
+    label_singular: "Bài viết"
+    folder: "src/content/tin-tuc"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Mô tả ngắn (hiện trên Google, SEO)", name: "description", widget: "text" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime" }
+      - { label: "Ảnh bìa", name: "cover", widget: "image", required: false }
+      - { label: "Mô tả ảnh bìa (alt)", name: "coverAlt", widget: "string", required: false }
+      - { label: "Nháp (chưa đăng lên web)", name: "draft", widget: "boolean", default: true }
+      - { label: "Nội dung bài viết", name: "body", widget: "markdown" }
