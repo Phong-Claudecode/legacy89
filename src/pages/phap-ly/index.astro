@@ -7,7 +7,7 @@ import { project, legalDocs } from "../../data/project";
 
 <Layout
   title={`Pháp lý dự án ${project.name} | ${project.distributor}`}
-  description={`Danh mục văn bản pháp lý của ${project.name} và vai trò phân phối của ${project.distributor}.`}
+  description={`Danh mục văn bản pháp lý của ${project.name} và vai trò phát triển & phân phối của ${project.distributor}.`}
 >
   <PageHeader
     crumb="Pháp lý"
@@ -37,9 +37,9 @@ import { project, legalDocs } from "../../data/project";
     <div class="reveal rounded-2xl bg-navy-700 text-white p-6 md:p-8" style="transition-delay: 120ms;">
       <h2 class="font-display text-lg font-semibold mb-3">Vai trò của {project.distributor}</h2>
       <p class="text-sm text-moss-100 leading-relaxed">
-        {project.distributor} là <strong class="text-champagne-300">đơn vị phân phối</strong> dự án {project.name},
+        {project.distributor} là <strong class="text-champagne-300">đơn vị phát triển & phân phối</strong> dự án {project.name},
         đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách hàng đối với
-        các lô này. {project.distributor} không phải chủ đầu tư chính của toàn bộ dự án.
+        các lô này. {project.distributor} không phải chủ đầu tư chính của toàn bộ dự án — chủ đầu tư chính là {project.developerName}.
       </p>
       <p class="text-sm text-moss-100 leading-relaxed mt-3">
         Mọi cam kết về pháp lý, tiến độ ra sổ đều căn cứ theo hợp đồng mua bán và văn bản pháp lý chính thức của dự án.

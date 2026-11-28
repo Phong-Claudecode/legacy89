@@ -23,3 +23,13 @@ collections:
       - { label: "Mô tả ảnh bìa (alt)", name: "coverAlt", widget: "string", required: false }
       - { label: "Nháp (chưa đăng lên web)", name: "draft", widget: "boolean", default: true }
       - { label: "Nội dung bài viết", name: "body", widget: "markdown" }
+
+  - name: "cau-hinh"
+    label: "Cấu hình trang chủ"
+    files:
+      - name: "uu-dai"
+        label: "Ưu đãi & chính sách bán hàng"
+        file: "src/data/offer.json"
+        fields:
+          - { label: "Tiêu đề khối ưu đãi", name: "title", widget: "string" }
+          - { label: "Danh sách ưu đãi (mỗi dòng 1 ý)", name: "lines", widget: "list" }

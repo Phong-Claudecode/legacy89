@@ -1,11 +1,11 @@
 # Legacy 89 — website dự án
 
 ## Bối cảnh
-Website cho dự án bất động sản **Legacy 89** (Mỹ Hào, Hưng Yên). **Anh Thuận Land / Anh Thuận Group** là đơn vị đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách với vai trò **đơn vị phân phối** — không phải chủ đầu tư chính của toàn dự án. Toàn bộ nội dung web phải phản ánh đúng vai trò này.
+Website cho dự án bất động sản **Legacy 89** (Mỹ Hào, Hưng Yên). **Anh Thuận Land / Anh Thuận Group** là đơn vị đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách với vai trò **đơn vị phát triển & phân phối** (200 lô này) — không phải chủ đầu tư chính của toàn dự án. Toàn bộ nội dung web phải phản ánh đúng vai trò này.
 
 ## Quy tắc nội dung
 - Mọi số liệu (diện tích, giá, pháp lý, tiện ích, tiến độ...) chỉ lấy từ `tai-lieu/thong-tin-du-an.md`. Số nào chưa có trong file đó thì để nguyên `[CẦN XÁC NHẬN]` trên web — không tự suy đoán, không làm tròn, không bịa số.
-- Không bao giờ ghi "website chính thức chủ đầu tư". Luôn ghi rõ **"Anh Thuận Land — đơn vị phân phối"**.
+- Không bao giờ ghi "website chính thức chủ đầu tư". Luôn ghi rõ **"Anh Thuận Land — đơn vị phát triển & phân phối"**.
 - Giá, chính sách, tiến độ: chỉ đăng nội dung có văn bản/xác nhận, ghi kèm ngày áp dụng. Bảng giá chi tiết thu qua form, không niêm yết công khai nếu chưa được xác nhận.
 - Ảnh/video: chỉ dùng ảnh do chủ đầu tư cấp hoặc tự chụp thực tế (thư mục `tai-lieu/anh/`). Không copy ảnh hoặc chữ từ website khác.
 - Mặt bằng tương tác: dùng nguyên ảnh phối cảnh gốc, không dùng AI vẽ thêm hay chỉnh sửa nội dung ảnh.

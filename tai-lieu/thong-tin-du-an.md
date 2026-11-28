@@ -7,12 +7,12 @@ Cập nhật lần cuối: 2026-11-28
 ## 1. Thông tin chung
 - Tên dự án: Legacy 89
 - Vị trí: Mỹ Hào, Hưng Yên (mặt đường Lê Quý Quỳnh, gần vòng xoay trung tâm — [CẦN XÁC NHẬN] địa chỉ chính xác)
-- Chủ đầu tư chính: Công ty Cổ phần Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC) *(nguồn ngoài, xem mục 11 — CHƯA chốt trực tiếp với chủ đầu tư)*
-- Đơn vị phân phối: Anh Thuận Land / Anh Thuận Group — đã mua lại 200 lô trong dự án, toàn quyền bán hàng, xây dựng, ra sổ và bàn giao cho khách hàng như một chủ đầu tư độc lập đối với 200 lô này
-- Vai trò ghi trên web: luôn ghi **"Anh Thuận Land — đơn vị phân phối"**, không ghi "chủ đầu tư" hay "website chính thức chủ đầu tư" khi chưa được chủ đầu tư chính ủy quyền bằng văn bản
+- Chủ đầu tư chính (toàn bộ dự án): Công ty Cổ phần Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC) *(nguồn ngoài, xem mục 11 — CHƯA chốt trực tiếp với chủ đầu tư)*
+- Đơn vị phát triển & phân phối (200 lô): Anh Thuận Land / Anh Thuận Group — pháp nhân đứng tên: **Công ty CP Đầu tư đô thị Anh Thuận Group** — đã mua lại 200 lô trong dự án, toàn quyền bán hàng, xây dựng, ra sổ và bàn giao cho khách hàng như một chủ đầu tư độc lập đối với 200 lô này
+- Vai trò ghi trên web: luôn ghi **"Anh Thuận Land — đơn vị phát triển & phân phối"**, không ghi "chủ đầu tư" hay "website chính thức chủ đầu tư" khi chưa được chủ đầu tư chính ủy quyền bằng văn bản (quyết định đổi từ "đơn vị phân phối" → "đơn vị phát triển & phân phối" ngày 28/11/2026, theo yêu cầu anh Phong, vì Anh Thuận Group có quyền xây dựng/phát triển 200 lô, không chỉ bán hàng)
 - Quy mô dự án: 9,3 ha / 93.090 m² *(nguồn ngoài, mục 11 — khớp với số đã dùng tạm trong demo trước đó)*
 - Loại hình: khu đô thị hỗn hợp — liền kề, shophouse, biệt thự song lập, 2 tòa chung cư, trung tâm thương mại *(nguồn ngoài, mục 11)*
-- Bàn giao dự kiến (toàn dự án): Quý 4/2027 – Quý 1/2028 *(nguồn ngoài, mục 11)*
+- Bàn giao dự kiến (200 lô của Anh Thuận Land): Quý 3/2028 *(anh Phong cung cấp ngày 28/11/2026 — thay cho mốc "Quý 4/2027 – Quý 1/2028" theo nguồn ngoài ở mục 11, áp dụng cho toàn dự án)*
 - Pháp lý đất chung: đất ở, sở hữu lâu dài *(nguồn ngoài, mục 11 — KHÔNG dùng thay cho văn bản pháp lý cụ thể ở mục 5)*
 
 ## 2. Các phân khu / loại sản phẩm
@@ -79,3 +79,11 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Giá bán ghi trong trang mâu thuẫn nội bộ (mô tả từng loại hình ghi giá cụ thể, nhưng bảng giá chính thức ngay dưới lại ghi "Đang cập nhật") → **không dùng giá bán, số lượng từng loại chi tiết, chính sách ưu đãi từ nguồn này.**
 - Đã thống nhất với anh Phong (28/11/2026): chỉ lấy các thông tin mô tả chung về dự án (tên chủ đầu tư, quy mô, loại hình, tên phân khu, tiện ích, khoảng cách liên kết vùng) để đưa lên web tạm thời, viết lại bằng văn phong riêng — không copy nguyên văn/ảnh. Giá, chính sách, pháp lý, diện tích từng lô cụ thể vẫn giữ `CẦN XÁC NHẬN`.
 - **Việc cần làm tuần tới**: anh Phong làm việc trực tiếp với chủ đầu tư, xác nhận lại toàn bộ số liệu ở mục 11 này (đặc biệt là tên chủ đầu tư và phân khu nào thuộc 200 lô của Anh Thuận Land), sau đó cập nhật lại `src/data/project.ts` và xoá ghi chú "nguồn ngoài" trong file này.
+
+## 12. Hạ tầng quản trị nội dung (28/11/2026)
+- Code đã đưa vào git local, repo GitHub: `github.com/Phong-Claudecode/legacy89`.
+- Tin tức (`/tin-tuc`): chuyển sang Astro Content Collections (`src/content/tin-tuc/*.md`), có trang chi tiết riêng, đủ SEO (meta, schema Article). Trang chủ hiện gộp khối "Tin tức, Tiến độ thi công" lấy 3 bài mới nhất từ đây.
+- Đã cài **Decap CMS** (`/admin`) để tự đăng bài/sửa nội dung không cần sửa code:
+  - Mục "Tin tức": tạo/sửa bài viết.
+  - Mục "Cấu hình trang chủ" → "Ưu đãi & chính sách bán hàng": sửa trực tiếp `src/data/offer.json` (tiêu đề + danh sách ưu đãi) — dùng khi chính sách thay đổi theo giai đoạn/lãi suất thị trường.
+  - Cần: GitHub OAuth App (callback `https://legacy89.vn/api/callback`) + 2 biến môi trường `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` đặt trên Cloudflare Pages lúc deploy — xem `functions/api/auth.js` và `functions/api/callback.js`.

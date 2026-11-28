@@ -7,7 +7,11 @@ export const project = {
   name: "Legacy 89",
   location: "Mỹ Hào, Hưng Yên",
   distributor: "Anh Thuận Land",
-  distributorNote: "Anh Thuận Land — đơn vị phân phối",
+  distributorNote: "Anh Thuận Land — đơn vị phát triển & phân phối",
+  // Pháp nhân đứng tên đơn vị phát triển & phân phối 200 lô (KHÔNG phải chủ đầu tư toàn dự án).
+  distributorEntity: "Công ty CP Đầu tư đô thị Anh Thuận Group",
+  // Chủ đầu tư chính của toàn bộ dự án — nguồn ngoài, xem tai-lieu/thong-tin-du-an.md mục 11.
+  developerName: "Công ty CP Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC)",
   hotline: "1900 0000",
   zalo: "0900 000 000",
   email: "CẦN XÁC NHẬN",
@@ -25,18 +29,9 @@ export const paymentProgress = [
 export const quickStats = [
   { label: "Quy mô", value: "9,3 ha" },
   { label: "Loại hình", value: "Liền kề, shophouse, biệt thự song lập, chung cư" },
-  { label: "Chủ đầu tư", value: "Công ty CP Đầu tư Dịch vụ Hưng Hải" },
-  { label: "Bàn giao dự kiến", value: "Quý 4/2027 – quý 1/2028" },
+  { label: "Đơn vị phát triển & phân phối", value: project.distributorEntity },
+  { label: "Bàn giao dự kiến", value: "Quý 3/2028" },
 ];
-
-export const currentOffer = {
-  title: "Ưu đãi đang áp dụng",
-  lines: [
-    "Chiết khấu sớm cho khách đặt chỗ đợt đầu — CẦN XÁC NHẬN chính sách",
-    "Hỗ trợ lãi suất vay ngân hàng — CẦN XÁC NHẬN",
-    "Tặng gói nội thất/chính sách ưu đãi khác — CẦN XÁC NHẬN",
-  ],
-};
 
 export const distances = [
   { place: "Chợ Bao Bì", value: "0,3 km" },
@@ -125,6 +120,6 @@ export const faqs = [
   },
   {
     q: "Anh Thuận Land có phải chủ đầu tư dự án không?",
-    a: "Không. Anh Thuận Land là đơn vị phân phối, đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách đối với các lô này.",
+    a: "Không. Anh Thuận Land là đơn vị phát triển & phân phối, đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách đối với các lô này.",
   },
 ];
