@@ -16,7 +16,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const isConfirmed = (value: string) => Boolean(value) && !value.includes("CẦN XÁC NHẬN");
 
-// RealEstateAgent — Anh Thuận Land là ĐƠN VỊ PHÂN PHỐI, không ghi là chủ đầu tư.
+// RealEstateAgent — Anh Thuận Group là ĐƠN VỊ PHÂN PHỐI, không ghi là chủ đầu tư.
 // Chỉ đưa vào schema những trường đã có số liệu xác nhận, tránh để "CẦN XÁC NHẬN" lọt vào dữ liệu có cấu trúc.
 const agentSchema: Record<string, unknown> = {
   "@context": "https://schema.org",

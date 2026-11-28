@@ -1,17 +1,20 @@
 // Một phần số liệu mô tả chung (chủ đầu tư, quy mô, tên phân khu, tiện ích) lấy từ nguồn
-// tham khảo ngoài — CHƯA được Anh Thuận Land xác nhận trực tiếp với chủ đầu tư, xem ghi chú
+// tham khảo ngoài — CHƯA được Anh Thuận Group xác nhận trực tiếp với chủ đầu tư, xem ghi chú
 // nguồn trong tai-lieu/thong-tin-du-an.md mục 11. Giá bán, chính sách, pháp lý, diện tích/mặt
-// tiền từng lô vẫn giữ "CẦN XÁC NHẬN" vì chưa rõ thuộc phần nào trong 200 lô của Anh Thuận Land.
+// tiền từng lô vẫn giữ "CẦN XÁC NHẬN" vì chưa rõ thuộc phần nào trong 200 lô của Anh Thuận Group.
 
 export const project = {
   name: "Legacy 89",
   location: "Mỹ Hào, Hưng Yên",
-  distributor: "Anh Thuận Land",
-  distributorNote: "Anh Thuận Land — đơn vị phát triển & phân phối",
+  distributor: "Anh Thuận Group",
+  distributorRole: "Đơn vị phát triển & phân phối",
+  distributorNote: "Anh Thuận Group — đơn vị phát triển & phân phối",
   // Pháp nhân đứng tên đơn vị phát triển & phân phối 200 lô (KHÔNG phải chủ đầu tư toàn dự án).
   distributorEntity: "Công ty CP Đầu tư đô thị Anh Thuận Group",
   // Chủ đầu tư chính của toàn bộ dự án — nguồn ngoài, xem tai-lieu/thong-tin-du-an.md mục 11.
   developerName: "Công ty CP Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC)",
+  developerShortName: "Hưng Hải",
+  developerRole: "Chủ đầu tư dự án",
   hotline: "1900 0000",
   zalo: "0900 000 000",
   email: "CẦN XÁC NHẬN",
@@ -42,7 +45,7 @@ export const distances = [
 
 // Tên 4 phân khu lấy theo cách gọi chung của thị trường cho dự án Legacy 89 (nguồn tham khảo
 // ngoài, xem ghi chú trong tai-lieu/thong-tin-du-an.md). Diện tích/mặt tiền/số tầng để
-// CẦN XÁC NHẬN vì còn phụ thuộc đúng phần nào trong 200 lô thuộc về Anh Thuận Land.
+// CẦN XÁC NHẬN vì còn phụ thuộc đúng phần nào trong 200 lô thuộc về Anh Thuận Group.
 export const subZones = [
   {
     id: "elite",
@@ -119,7 +122,7 @@ export const faqs = [
     a: "CẦN XÁC NHẬN theo tiến độ thực tế của chủ đầu tư.",
   },
   {
-    q: "Anh Thuận Land có phải chủ đầu tư dự án không?",
-    a: "Không. Anh Thuận Land là đơn vị phát triển & phân phối, đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách đối với các lô này.",
+    q: "Anh Thuận Group có phải chủ đầu tư dự án không?",
+    a: "Không. Anh Thuận Group là đơn vị phát triển & phân phối, đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách đối với các lô này.",
   },
 ];

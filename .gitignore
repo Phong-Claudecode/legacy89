@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Claude Code tooling (skills, launch config) — không thuộc source của web
 .claude/
+
+# File khóa tạm của Microsoft Word khi đang mở file .docx
+~$*

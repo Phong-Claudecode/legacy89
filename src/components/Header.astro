@@ -14,18 +14,32 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header id="site-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-moss-100 transition-shadow duration-300">
-  <div class="mx-auto max-w-6xl flex items-center justify-between gap-3 px-4 py-2.5">
-    <a href="/" class="flex items-center gap-2 shrink-0 group">
-      <img
-        src="/images/logo-anh-thuan.jpg"
-        alt="Anh Thuận Group"
-        class="h-9 w-9 rounded object-cover transition-transform duration-300 group-hover:scale-110"
-      />
-      <div class="leading-tight">
-        <p class="font-display text-navy-900 text-sm font-semibold">{project.name}</p>
-        <p class="text-[11px] text-moss-700">{project.distributorNote}</p>
-      </div>
-    </a>
+  <div class="mx-auto max-w-6xl flex items-center gap-3 md:gap-5 px-4 py-2.5">
+    <div class="flex items-center gap-3 md:gap-4 min-w-0">
+      <a href="/" class="flex items-center gap-2 shrink-0 min-w-0">
+        <img
+          src="/images/logo-anh-thuan.jpg"
+          alt={project.distributor}
+          class="h-9 w-9 rounded object-cover shrink-0"
+        />
+        <div class="leading-tight hidden sm:block">
+          <p class="font-display text-navy-900 text-sm font-semibold">{project.distributor}</p>
+          <p class="text-[11px] text-moss-700">{project.distributorRole}</p>
+        </div>
+      </a>
+
+      <span class="hidden sm:inline text-moss-300 font-display">×</span>
+
+      <a href="/phap-ly" class="flex items-center gap-2 shrink-0 min-w-0">
+        <div class="h-9 w-9 rounded bg-moss-700 flex items-center justify-center text-[8px] text-moss-100 text-center leading-none shrink-0">
+          Logo CĐT
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <p class="font-display text-navy-900 text-sm font-semibold">{project.developerShortName}</p>
+          <p class="text-[11px] text-moss-700">{project.developerRole}</p>
+        </div>
+      </a>
+    </div>
 
     <nav class="hidden lg:flex items-center gap-5 text-sm text-charcoal">
       {navItems.map((item) => (
@@ -44,7 +58,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
     <a
       href="/bang-gia-chinh-sach"
-      class="shrink-0 rounded-full bg-navy-700 px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-navy-900 hover:scale-105 active:scale-95 transition-all duration-200"
+      class="shrink-0 ml-auto rounded-full bg-navy-700 px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-navy-900 hover:scale-105 active:scale-95 transition-all duration-200"
     >
       Nhận bảng giá
     </a>

@@ -50,7 +50,7 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Cập nhật mới nhất ngày: [CẦN XÁC NHẬN] — mô tả: [CẦN XÁC NHẬN]
 
 ## 8. Thông tin liên hệ & thương hiệu (dùng giống nhau tuyệt đối trên web, Google Maps, fanpage)
-- Tên hiển thị: Anh Thuận Land (thuộc Anh Thuận Group)
+- Tên hiển thị: Anh Thuận Group (đổi từ "Anh Thuận Land" ngày 28/11/2026, xem mục 13)
 - Địa chỉ văn phòng: [CẦN XÁC NHẬN]
 - Hotline: [CẦN XÁC NHẬN]
 - Zalo: [CẦN XÁC NHẬN]
@@ -87,3 +87,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
   - Mục "Tin tức": tạo/sửa bài viết.
   - Mục "Cấu hình trang chủ" → "Ưu đãi & chính sách bán hàng": sửa trực tiếp `src/data/offer.json` (tiêu đề + danh sách ưu đãi) — dùng khi chính sách thay đổi theo giai đoạn/lãi suất thị trường.
   - Cần: GitHub OAuth App (callback `https://legacy89.vn/api/callback`) + 2 biến môi trường `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` đặt trên Cloudflare Pages lúc deploy — xem `functions/api/auth.js` và `functions/api/callback.js`.
+
+## 13. Đổi tên hiển thị & bố cục header (28/11/2026)
+- Đổi toàn bộ tên hiển thị trên web từ **"Anh Thuận Land"** sang **"Anh Thuận Group"** (code: `project.distributor`), áp dụng đồng bộ mọi nơi.
+- Header trang chủ đổi bố cục thành 3 khối: (1) logo + "Anh Thuận Group" + dòng vai trò "Đơn vị phát triển & phân phối", (2) logo (placeholder, chưa có file thật) + "Hưng Hải" + dòng vai trò "Chủ đầu tư dự án", (3) nút "Nhận bảng giá" — thể hiện rõ 2 đơn vị đồng hành.
+- Logo thật của Hưng Hải (chủ đầu tư) **chưa có** — đang dùng khối chữ "Logo CĐT" thay thế ở header, khối giới thiệu trang chủ và footer. Khi có file logo thật, thay vào `public/images/` và cập nhật 3 chỗ này.
