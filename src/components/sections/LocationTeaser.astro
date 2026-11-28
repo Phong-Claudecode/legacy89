@@ -1,5 +1,5 @@
 ---
-import { distances } from "../../data/project";
+import { project, distances } from "../../data/project";
 ---
 
 <section class="bg-moss-900 text-white">
@@ -20,13 +20,17 @@ import { distances } from "../../data/project";
         Xem bản đồ vị trí chi tiết
       </a>
     </div>
-    <div
-      class="reveal hover-lift image-zoom aspect-[4/3] rounded-2xl bg-moss-700/60 border border-white/10 flex items-center justify-center text-center text-sm text-moss-200 px-6"
+    <a
+      href="/vi-tri"
+      class="reveal hover-lift image-zoom aspect-video rounded-2xl bg-moss-700/60 border border-white/10 overflow-hidden block"
       style="transition-delay: 120ms;"
     >
-      <span class="image-zoom-el inline-block">
-        [Bản đồ vị trí vẽ lại — sẽ dựng khi có tọa độ chính xác từ chủ đầu tư]
-      </span>
-    </div>
+      <img
+        src="/images/ban-do-vi-tri.webp"
+        alt={`Bản đồ vị trí và kết nối vùng xung quanh ${project.name}, ${project.location}`}
+        loading="lazy"
+        class="image-zoom-el w-full h-full object-cover"
+      />
+    </a>
   </div>
 </section>

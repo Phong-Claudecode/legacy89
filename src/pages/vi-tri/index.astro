@@ -33,14 +33,20 @@ import { project, distances } from "../../data/project";
       </p>
     </div>
 
-    <div
-      class="reveal hover-lift image-zoom aspect-[4/3] rounded-2xl bg-moss-100 border border-moss-200 flex items-center justify-center text-center text-sm text-moss-500 px-6"
+    <a
+      href="/images/ban-do-vi-tri.webp"
+      target="_blank"
+      rel="noopener"
+      class="reveal hover-lift image-zoom aspect-video rounded-2xl bg-moss-900 border border-moss-200 overflow-hidden block"
       style="transition-delay: 120ms;"
     >
-      <span class="image-zoom-el inline-block">
-        [Bản đồ vị trí dự án — sẽ dựng khi có tọa độ chính xác từ chủ đầu tư]
-      </span>
-    </div>
+      <img
+        src="/images/ban-do-vi-tri.webp"
+        alt={`Bản đồ vị trí và kết nối vùng xung quanh ${project.name}, ${project.location}`}
+        loading="lazy"
+        class="image-zoom-el w-full h-full object-cover"
+      />
+    </a>
   </section>
 
   <CtaBand />
