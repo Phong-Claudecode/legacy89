@@ -1,5 +1,12 @@
 ---
-import { legalDocs, progressUpdate } from "../../data/project";
+import { getCollection } from "astro:content";
+import { legalDocs } from "../../data/project";
+
+const allPosts = await getCollection("tin-tuc", ({ data }) => !data.draft);
+const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const [featured, ...rest] = posts;
+
+const dateFormatter = new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 md:gap-16">
@@ -22,15 +29,43 @@ import { legalDocs, progressUpdate } from "../../data/project";
   </div>
 
   <div class="reveal" style="transition-delay: 120ms;">
-    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Tiến độ thi công mới nhất</h2>
-    <div class="hover-lift image-zoom aspect-video rounded-xl bg-moss-100 overflow-hidden flex items-center justify-center text-sm text-moss-500 text-center px-6">
-      <span class="image-zoom-el inline-block">
-        [Ảnh công trường mới nhất — cập nhật ngày {progressUpdate.date}]
-      </span>
-    </div>
-    <p class="text-sm text-moss-600 mt-3">{progressUpdate.note}</p>
-    <a href="/tien-do" class="link-underline inline-block mt-2 text-sm font-semibold text-navy-700 hover:text-navy-900">
-      Xem toàn bộ ảnh tiến độ
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Tin tức, Tiến độ thi công</h2>
+
+    {featured ? (
+      <>
+        <a href={`/tin-tuc/${featured.id}`} class="hover-lift image-zoom aspect-video rounded-xl bg-moss-100 overflow-hidden flex items-center justify-center text-sm text-moss-500 text-center px-6">
+          {featured.data.cover ? (
+            <img src={featured.data.cover} alt={featured.data.coverAlt ?? featured.data.title} loading="lazy" class="image-zoom-el w-full h-full object-cover" />
+          ) : (
+            <span class="image-zoom-el inline-block">[Chưa có ảnh — {featured.data.title}]</span>
+          )}
+        </a>
+        <a href={`/tin-tuc/${featured.id}`} class="block mt-3 hover:text-navy-900">
+          <p class="text-xs text-moss-500">{dateFormatter.format(featured.data.date)}</p>
+          <p class="font-display text-base font-semibold text-navy-900">{featured.data.title}</p>
+        </a>
+
+        {rest.length > 0 && (
+          <ul class="mt-2">
+            {rest.map((post) => (
+              <li class="hairline-row py-2.5">
+                <a href={`/tin-tuc/${post.id}`} class="flex items-baseline justify-between gap-4 hover:text-navy-900">
+                  <span class="text-sm text-charcoal">{post.data.title}</span>
+                  <span class="text-xs text-moss-500 shrink-0">{dateFormatter.format(post.data.date)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    ) : (
+      <div class="hover-lift image-zoom aspect-video rounded-xl bg-moss-100 overflow-hidden flex items-center justify-center text-sm text-moss-500 text-center px-6">
+        <span class="image-zoom-el inline-block">[Tin tức và ảnh/video tiến độ sẽ cập nhật tại đây]</span>
+      </div>
+    )}
+
+    <a href="/tin-tuc" class="link-underline inline-block mt-4 text-sm font-semibold text-navy-700 hover:text-navy-900">
+      Xem toàn bộ tin tức
     </a>
   </div>
 </section>
