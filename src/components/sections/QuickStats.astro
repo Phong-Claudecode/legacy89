@@ -1,5 +1,11 @@
 ---
 import { quickStats } from "../../data/project";
+
+// Thứ tự hiển thị trên mobile (lưới 2 cột) đổi khác thứ tự dữ liệu gốc: đưa 2 khối chữ dài
+// (loại hình, đơn vị phát triển & phân phối) lên cùng hàng trên, 2 khối chữ ngắn (quy mô,
+// bàn giao) xuống hàng dưới, để 2 hàng cân đối chiều cao. Desktop (md:grid-cols-4, 1 hàng)
+// giữ nguyên thứ tự gốc nên reset lại bằng md:order-none.
+const mobileOrderClass = ["order-3", "order-2", "order-1", "order-4"];
 ---
 
 <section class="bg-ivory">
@@ -8,7 +14,7 @@ import { quickStats } from "../../data/project";
       {
         quickStats.map((stat, i) => (
           <div
-            class="reveal hover-lift text-center px-2 py-3 rounded-xl border border-transparent hover:border-champagne-500 cursor-default"
+            class={`reveal hover-lift text-center px-2 py-3 rounded-xl border border-transparent hover:border-champagne-500 cursor-default ${mobileOrderClass[i]} md:order-none`}
             style={`transition-delay: ${i * 90}ms;`}
           >
             <p class="font-display text-navy-900 text-lg md:text-2xl font-semibold">{stat.value}</p>
