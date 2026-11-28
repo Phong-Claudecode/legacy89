@@ -13,7 +13,7 @@ const dateFormatter = new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: 
   <div>
     <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Danh mục văn bản pháp lý</h2>
     <ul>
-      {legalDocs.map((doc, i) => (
+      {legalDocs.slice(0, 3).map((doc, i) => (
         <li
           class="reveal hairline-row py-3.5 px-3 rounded-lg hover:bg-moss-50"
           style={`transition-delay: ${i * 60}ms;`}

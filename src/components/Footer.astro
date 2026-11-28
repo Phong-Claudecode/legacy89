@@ -16,9 +16,11 @@ import { project } from "../data/project";
       <p class="text-sm text-moss-300 mb-6">{project.distributorNote} dự án {project.name}.</p>
 
       <div class="flex items-center gap-2 mb-3">
-        <div class="h-9 w-9 rounded bg-moss-700 flex items-center justify-center text-[10px] text-moss-100 text-center leading-none">
-          Logo<br />{project.name}
-        </div>
+        <img
+          src="/images/logo-legacy89.png"
+          alt={project.name}
+          class="h-9 w-9 rounded bg-white object-cover p-0.5"
+        />
         <p class="font-display text-white text-base">{project.name}</p>
       </div>
       <p class="text-sm text-moss-300">Chủ đầu tư dự án: {project.developerName}.</p>
