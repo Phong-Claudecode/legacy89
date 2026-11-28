@@ -51,9 +51,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 
 ## 8. Thông tin liên hệ & thương hiệu (dùng giống nhau tuyệt đối trên web, Google Maps, fanpage)
 - Tên hiển thị: Anh Thuận Group (đổi từ "Anh Thuận Land" ngày 28/11/2026, xem mục 13)
-- Địa chỉ văn phòng: [CẦN XÁC NHẬN]
-- Hotline: [CẦN XÁC NHẬN]
-- Zalo: [CẦN XÁC NHẬN]
+- Địa chỉ văn phòng: Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên *(anh Phong cung cấp 29/11/2026)*
+- Hotline/Zalo: 0967.210.888 *(anh Phong cung cấp 29/11/2026 — dùng chung 1 số cho cả Hotline và Zalo)*
 - Email: [CẦN XÁC NHẬN]
 - Tagline công ty (theo logo): "Cùng Chia Sẻ - Cùng Thành Công"
 
@@ -91,4 +90,9 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 ## 13. Đổi tên hiển thị & bố cục header (28/11/2026)
 - Đổi toàn bộ tên hiển thị trên web từ **"Anh Thuận Land"** sang **"Anh Thuận Group"** (code: `project.distributor`), áp dụng đồng bộ mọi nơi.
 - Header trang chủ đổi bố cục thành 3 khối: (1) logo + "Anh Thuận Group" + dòng vai trò "Đơn vị phát triển & phân phối", (2) logo + "Hưng Hải" + dòng vai trò "Chủ đầu tư dự án", (3) nút "Nhận bảng giá" — thể hiện rõ 2 đơn vị đồng hành.
-- Logo thật của Hưng Hải (chủ đầu tư) **chưa có** — anh Phong đã gửi logo dự án Legacy 89 (`public/images/logo-legacy89.png`) để dùng tạm thay cho logo Hưng Hải ở header và khối giới thiệu trang chủ (AboutDistributor), tới khi có logo thật của Hưng Hải. Footer vẫn dùng logo Legacy 89 cho đúng khối tên dự án (không đổi).
+- Logo thật của Hưng Hải (chủ đầu tư) **chưa có** — anh Phong đã gửi logo dự án Legacy 89 (`public/images/logo-legacy89.png`) để dùng tạm thay cho logo Hưng Hải ở header, tới khi có logo thật của Hưng Hải. Footer dùng logo Legacy 89 cho đúng khối tên dự án (không đổi).
+- Đã cắt riêng 2 file logo đầy đủ (giữ chữ + slogan, chỉ bỏ khoảng trắng thừa): `logo-anh-thuan-full.png`, `logo-legacy89-full.png` — dùng ở footer và khối giới thiệu trang chủ cho rõ nét. Bản chỉ-biểu-tượng (`*-icon.png`) dùng riêng ở header (không gian hẹp) và ở chỗ thay logo Hưng Hải (tránh baked-in chữ "LEGACY89" gây hiểu nhầm tên chủ đầu tư).
+
+## 14. Tinh gọn bố cục header & khối giới thiệu (29/11/2026)
+- Header: bỏ hẳn phần chữ tên/vai trò cạnh 2 logo, chỉ còn 2 logo (Anh Thuận Group × logo tạm cho Hưng Hải) + nút "Nhận bảng giá" — gọn hơn, để chữ cho các trang nội dung lo.
+- Khối "Về đơn vị phát triển & phân phối" (trang chủ): bỏ khối logo+tên Hưng Hải, chỉ còn Logo Anh Thuận Group (trái) + đoạn giới thiệu (phải), bố cục 2 cột cân đối.

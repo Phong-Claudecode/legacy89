@@ -15,10 +15,10 @@ export const project = {
   developerName: "Công ty CP Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC)",
   developerShortName: "Hưng Hải",
   developerRole: "Chủ đầu tư dự án",
-  hotline: "1900 0000",
-  zalo: "0900 000 000",
+  hotline: "0967.210.888",
+  zalo: "0967.210.888",
   email: "CẦN XÁC NHẬN",
-  officeAddress: "CẦN XÁC NHẬN",
+  officeAddress: "Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên",
   workingHours: "CẦN XÁC NHẬN",
 };
 

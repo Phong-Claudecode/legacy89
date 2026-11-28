@@ -13,7 +13,7 @@ const { text = "Để lại thông tin, đội ngũ tư vấn Anh Thuận Group 
     <p class="text-sm md:text-base text-moss-100 max-w-xl">{text}</p>
     <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
       <a
-        href={`tel:${project.hotline.replace(/\s/g, "")}`}
+        href={`tel:${project.hotline.replace(/[\s.]/g, "")}`}
         class="rounded-full border border-white/30 hover:border-champagne-300 hover:text-champagne-300 transition-colors duration-200 px-5 py-2.5 text-sm font-semibold"
       >
         Gọi {project.hotline}

@@ -6,14 +6,14 @@ import { project } from "../data/project";
   class="fixed bottom-0 inset-x-0 z-50 grid grid-cols-3 border-t border-moss-200 bg-white md:hidden"
 >
   <a
-    href={`https://zalo.me/${project.zalo.replace(/\s/g, "")}`}
+    href={`https://zalo.me/${project.zalo.replace(/[\s.]/g, "")}`}
     class="flex flex-col items-center justify-center gap-0.5 py-2 text-navy-700 transition-transform active:scale-90"
   >
     <span class="text-base">💬</span>
     <span class="text-[11px] font-medium">Zalo</span>
   </a>
   <a
-    href={`tel:${project.hotline.replace(/\s/g, "")}`}
+    href={`tel:${project.hotline.replace(/[\s.]/g, "")}`}
     class="flex flex-col items-center justify-center gap-0.5 py-2 text-white bg-amber-600 transition-transform active:scale-90"
   >
     <span class="text-base">📞</span>

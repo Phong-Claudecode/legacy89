@@ -26,7 +26,7 @@ const dateFormatter = new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: 
           hoặc theo dõi Zalo để không bỏ lỡ thông tin mới.
         </p>
         <a
-          href={`https://zalo.me/${project.zalo.replace(/\s/g, "")}`}
+          href={`https://zalo.me/${project.zalo.replace(/[\s.]/g, "")}`}
           class="mt-2 inline-flex rounded-full border border-navy-700 text-navy-700 hover:bg-navy-50 transition-colors duration-200 px-5 py-2.5 text-sm font-semibold"
         >
           Theo dõi qua Zalo
