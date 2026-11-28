@@ -71,6 +71,11 @@
     animation: fade-up 0.8s ease both;
   }
 
+  /* Đổ bóng chữ trên ảnh nền hero — giữ chữ rõ nét dù nền ảnh sáng/tối chỗ nào */
+  .hero-text-shadow {
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 6px 20px rgb(0 0 0 / 0.55);
+  }
+
   /* Khối nổi lên khi rê chuột */
   .hover-lift {
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;

@@ -3,25 +3,27 @@ import { project } from "../../data/project";
 ---
 
 <section class="relative overflow-hidden text-white min-h-[460px] md:min-h-[560px] flex flex-col justify-end">
-  <!-- Nền phối cảnh dự án — thay bằng ảnh/video thật của chủ đầu tư khi có tư liệu chính thức -->
+  <!-- Nền phối cảnh dự án — ảnh phối cảnh tổng thể do Anh Thuận Group cung cấp (đã bỏ logo đơn vị môi giới khác) -->
   <div class="absolute inset-0 bg-gradient-to-br from-moss-900 via-moss-700 to-moss-500"></div>
-  <div
-    class="animate-drift absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,white,transparent_55%)]"
-    style="animation: drift-glow 10s ease-in-out infinite;"
-  >
-  </div>
-  <!-- Lớp phủ tối dần về phía chữ, để chữ luôn đọc rõ dù nền là ảnh thật — phần phía trên hero vẫn hở để thấy ảnh -->
-  <div class="absolute inset-0 bg-gradient-to-t from-moss-950/90 via-moss-900/25 to-transparent"></div>
+  <img
+    src="/images/phoi-canh-tong-the.webp"
+    alt={`Phối cảnh tổng thể dự án ${project.name} — ${project.location}`}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <!-- Lớp phủ tối dần về phía chữ, để chữ luôn đọc rõ trên ảnh thật — phần phía trên hero vẫn hở để thấy ảnh -->
+  <div class="absolute inset-0 bg-gradient-to-t from-moss-950/90 via-moss-900/45 to-moss-950/20"></div>
 
   <div class="relative mx-auto max-w-6xl px-4 pt-10 pb-10 md:pb-14 text-center flex flex-col items-center gap-4">
     <p
-      class="fade-up uppercase tracking-[0.2em] text-champagne-300 text-xs md:text-sm font-semibold"
+      class="hero-text-shadow fade-up uppercase tracking-[0.2em] text-champagne-300 text-xs md:text-sm font-semibold"
       style="animation-delay: 0ms;"
     >
       {project.distributorNote}
     </p>
     <h1
-      class="fade-up font-display leading-tight max-w-2xl"
+      class="hero-text-shadow fade-up font-display leading-tight max-w-2xl"
       style="animation-delay: 120ms;"
     >
       <span class="block text-2xl md:text-4xl font-semibold">{project.name}</span>
@@ -29,9 +31,6 @@ import { project } from "../../data/project";
         {project.location} — khu đô thị 9,3 ha tại vòng xoay trung tâm
       </span>
     </h1>
-    <p class="fade-up text-moss-200 max-w-md text-xs md:text-sm" style="animation-delay: 240ms;">
-      [Ảnh/video phối cảnh tổng thể của chủ đầu tư sẽ thay thế khối nền này khi có tư liệu chính thức]
-    </p>
     <a
       href="#nhan-bang-gia"
       class="fade-up mt-1 rounded-full bg-amber-600 hover:bg-amber-700 hover:scale-105 active:scale-95 transition-all duration-200 px-7 py-3 text-sm md:text-base font-semibold text-white shadow-lg shadow-black/20"
