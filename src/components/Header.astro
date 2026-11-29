@@ -15,12 +15,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 <header id="site-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-moss-100 transition-shadow duration-300">
   <div class="mx-auto max-w-6xl flex items-center gap-3 md:gap-5 px-4 py-2.5">
-    <div class="flex items-center gap-3 md:gap-4 min-w-0 py-1.5">
+    <div class="flex items-center gap-2 md:gap-4 min-w-0 py-1.5 overflow-hidden">
       <a href="/" class="shrink-0" title={`${project.distributor} — ${project.distributorRole}`}>
         <img
           src="/images/logo-anh-thuan-full.png"
           alt={`${project.distributor} — ${project.distributorRole}`}
-          class="h-14 w-auto object-contain"
+          class="h-9 md:h-14 w-auto object-contain"
         />
       </a>
 
@@ -28,7 +28,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         <img
           src="/images/logo-legacy89-full.png"
           alt={`${project.developerShortName} — ${project.developerRole}`}
-          class="h-14 w-auto object-contain"
+          class="h-9 md:h-14 w-auto object-contain"
+        />
+      </a>
+
+      <a href="/phap-ly" class="shrink-0" title={`${project.contractorName} — ${project.contractorRole}`}>
+        <img
+          src="/images/logo-licogi18-full.png"
+          alt={`${project.contractorName} — ${project.contractorRole}`}
+          class="h-6 md:h-10 w-auto object-contain"
         />
       </a>
     </div>
