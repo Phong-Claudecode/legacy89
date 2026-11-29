@@ -2,7 +2,7 @@
 
 Quy tắc: mọi số liệu đưa lên web phải lấy từ file này. Chỗ nào ghi `[CẦN XÁC NHẬN]` thì trên web cũng phải để `[CẦN XÁC NHẬN]`, không tự suy đoán hay làm tròn số.
 
-Cập nhật lần cuối: 2026-11-28
+Cập nhật lần cuối: 2026-11-29
 
 ## 1. Thông tin chung
 - Tên dự án: Legacy 89
@@ -99,3 +99,9 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Hỏi & trả lời về SEO/GEO: bỏ chữ cạnh logo trong header không ảnh hưởng đáng kể vì (1) thẻ `alt` ảnh vẫn giữ đủ tên + vai trò cho máy đọc, (2) nội dung này đã lặp lại đầy đủ ở Hero, khối giới thiệu, footer, trang /phap-ly, /lien-he và schema JSON-LD `RealEstateAgent`, (3) nội dung header/nav thường bị công cụ tìm kiếm coi nhẹ hơn nội dung chính trong trang.
 - Đổi màu toàn bộ logo Legacy 89 (`logo-legacy89.png`, `-icon.png`, `-full.png`) từ champagne sang navy `#062341` (lấy đúng màu chữ "ANH THUAN GROUP" trong logo Anh Thuận) — màu cũ bị chìm, khó nhìn trên nền sáng của header.
 - Khối "Về đơn vị phát triển & phân phối" (trang chủ): bỏ khối logo+tên Hưng Hải, chỉ còn Logo Anh Thuận Group (trái) + đoạn giới thiệu (phải), bố cục 2 cột cân đối.
+
+## 15. Đơn vị thi công hợp tác với Anh Thuận Group (29/11/2026)
+- Anh Phong cung cấp: **LICOGI 18.3** là đơn vị thi công hợp tác với Anh Thuận Group cho dự án Legacy 89 (logo do anh Phong gửi trực tiếp, không qua nguồn ngoài).
+- Tên hiển thị dùng theo đúng logo: "LICOGI 18.3". Tên pháp nhân đầy đủ, mã số thuế: **CẦN XÁC NHẬN**.
+- Vai trò ghi trên web: "Đơn vị thi công" — không ghi là chủ đầu tư hay đơn vị phát triển & phân phối.
+- Đã thêm logo vào `public/images/logo-licogi18-full.png` (ảnh gốc lưu `tai-lieu/anh/logo-licogi18-goc.png`), hiển thị ở Footer và nhắc tới trong khối vai trò ở trang `/phap-ly`.

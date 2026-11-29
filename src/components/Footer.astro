@@ -17,7 +17,14 @@ import { project } from "../data/project";
         alt={project.name}
         class="h-20 w-auto object-contain bg-white rounded-lg p-2 mb-3"
       />
-      <p class="text-sm text-moss-300">Chủ đầu tư dự án: {project.developerName}.</p>
+      <p class="text-sm text-moss-300 mb-6">Chủ đầu tư dự án: {project.developerName}.</p>
+
+      <img
+        src="/images/logo-licogi18-full.png"
+        alt={project.contractorName}
+        class="h-14 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+      />
+      <p class="text-sm text-moss-300">{project.contractorRole}: {project.contractorName}.</p>
     </div>
 
     <div class="text-sm">

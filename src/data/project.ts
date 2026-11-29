@@ -15,6 +15,12 @@ export const project = {
   developerName: "Công ty CP Đầu tư Dịch vụ Hưng Hải (HUNGHAI., JSC)",
   developerShortName: "Hưng Hải",
   developerRole: "Chủ đầu tư dự án",
+  // Đơn vị thi công hợp tác với Anh Thuận Group — anh Phong cung cấp 29/11/2026, xem
+  // tai-lieu/thong-tin-du-an.md mục 15. Tên pháp nhân đầy đủ CẦN XÁC NHẬN, dùng tạm tên
+  // hiển thị trên logo do Licogi 18.3 cung cấp.
+  contractorName: "LICOGI 18.3",
+  contractorShortName: "Licogi 18.3",
+  contractorRole: "Đơn vị thi công",
   hotline: "0967.210.888",
   zalo: "0967.210.888",
   email: "CẦN XÁC NHẬN",
