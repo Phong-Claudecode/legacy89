@@ -1,0 +1,96 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { project } from "../../data/project";
+
+const companyFacts = [
+  { label: "Tên pháp nhân", value: project.distributorEntity },
+  { label: "Tên thương hiệu", value: project.distributor },
+  { label: "Năm thành lập", value: project.foundedYear },
+  { label: "Mã số thuế / giấy phép kinh doanh", value: project.taxCode },
+  { label: "Địa chỉ văn phòng", value: project.officeAddress },
+  { label: "Hotline/Zalo", value: project.hotline },
+  { label: "Email", value: project.email },
+];
+---
+
+<Layout
+  title={`Giới thiệu ${project.distributor} | ${project.name}`}
+  description={`${project.distributor} là ${project.distributorRole.toLowerCase()} dự án ${project.name} — tìm hiểu về công ty và vai trò trong dự án.`}
+>
+  <PageHeader
+    crumb="Giới thiệu"
+    title={`Giới thiệu ${project.distributor}`}
+    lead={`${project.distributorNote} dự án ${project.name}, ${project.location}.`}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:py-16 grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
+    <img
+      src="/images/logo-anh-thuan-full.png"
+      alt={`${project.distributor} — ${project.distributorRole}`}
+      class="h-32 md:h-40 w-auto object-contain mx-auto md:mx-0"
+    />
+    <div>
+      <p class="font-display text-xl md:text-2xl font-semibold text-navy-900 mb-3">
+        &ldquo;{project.tagline}&rdquo;
+      </p>
+      <p class="text-sm md:text-base text-moss-700 leading-relaxed">
+        {project.distributor} là {project.distributorRole.toLowerCase()} dự án {project.name} —
+        đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách
+        hàng đối với các lô này. Văn phòng đặt tại {project.location}, đội ngũ tư vấn trực tiếp hỗ
+        trợ khách hàng từ A-Z trong suốt quá trình tìm hiểu, mua bán và nhận bàn giao.
+      </p>
+      <p class="text-xs text-moss-500 mt-4">
+        * Lịch sử hình thành, các dự án đã triển khai và năng lực tài chính của {project.distributor} sẽ
+        được bổ sung khi có tư liệu chính thức từ công ty.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">
+      Ba đơn vị đồng hành tại {project.name}
+    </h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal hover-lift rounded-2xl bg-navy-700 text-white p-6">
+        <p class="text-champagne-300 text-xs font-semibold uppercase tracking-wide mb-2">{project.distributorRole}</p>
+        <p class="font-display text-lg font-semibold mb-2">{project.distributor}</p>
+        <p class="text-sm text-moss-100 leading-relaxed">
+          Đã mua lại 200 lô trong dự án, toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách hàng
+          đối với các lô này. Không phải chủ đầu tư chính của toàn bộ dự án.
+        </p>
+      </div>
+      <div class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6" style="transition-delay: 80ms;">
+        <p class="text-moss-700 text-xs font-semibold uppercase tracking-wide mb-2">{project.developerRole}</p>
+        <p class="font-display text-lg font-semibold text-navy-900 mb-2">{project.developerShortName}</p>
+        <p class="text-sm text-moss-700 leading-relaxed">{project.developerName}.</p>
+      </div>
+      <div class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6" style="transition-delay: 160ms;">
+        <p class="text-moss-700 text-xs font-semibold uppercase tracking-wide mb-2">{project.contractorRole}</p>
+        <p class="font-display text-lg font-semibold text-navy-900 mb-2">{project.contractorName}</p>
+        <p class="text-sm text-moss-700 leading-relaxed">Đơn vị thi công hợp tác cùng {project.distributor} tại dự án {project.name}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Thông tin doanh nghiệp</h2>
+    <div class="grid md:grid-cols-2 md:gap-x-10">
+      {companyFacts.map((item, i) => (
+        <div
+          class:list={[
+            "reveal py-3.5 px-3 border-moss-100 rounded-lg hover:bg-moss-50",
+            i === 0 ? "border-t-0" : i === 1 ? "border-t md:border-t-0" : "border-t",
+          ]}
+          style={`transition-delay: ${i * 60}ms;`}
+        >
+          <p class="text-sm md:text-base text-moss-800">{item.label}</p>
+          <p class="font-semibold text-navy-900 mt-0.5">{item.value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>

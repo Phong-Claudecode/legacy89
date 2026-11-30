@@ -26,6 +26,9 @@ export const project = {
   email: "CẦN XÁC NHẬN",
   officeAddress: "Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên",
   workingHours: "CẦN XÁC NHẬN",
+  tagline: "Cùng Chia Sẻ - Cùng Thành Công",
+  foundedYear: "CẦN XÁC NHẬN",
+  taxCode: "CẦN XÁC NHẬN",
 };
 
 export const paymentProgress = [

@@ -2,7 +2,7 @@
 
 Quy tắc: mọi số liệu đưa lên web phải lấy từ file này. Chỗ nào ghi `[CẦN XÁC NHẬN]` thì trên web cũng phải để `[CẦN XÁC NHẬN]`, không tự suy đoán hay làm tròn số.
 
-Cập nhật lần cuối: 2026-11-29
+Cập nhật lần cuối: 2026-11-30
 
 ## 1. Thông tin chung
 - Tên dự án: Legacy 89
@@ -55,6 +55,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Hotline/Zalo: 0967.210.888 *(anh Phong cung cấp 29/11/2026 — dùng chung 1 số cho cả Hotline và Zalo)*
 - Email: [CẦN XÁC NHẬN]
 - Tagline công ty (theo logo): "Cùng Chia Sẻ - Cùng Thành Công"
+- Năm thành lập: [CẦN XÁC NHẬN]
+- Mã số thuế / giấy phép kinh doanh: [CẦN XÁC NHẬN]
 
 ## 9. Quyết định kỹ thuật & thương hiệu đã chốt (27/11/2026)
 - Màu sắc: kết hợp — nền/khối lớn xanh rêu đậm + vàng champagne + trắng ngà; thương hiệu (logo, nút CTA chính, thanh điều hướng) dùng navy + cam theo bộ nhận diện Anh Thuận Group
@@ -105,3 +107,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Tên hiển thị dùng theo đúng logo: "LICOGI 18.3". Tên pháp nhân đầy đủ, mã số thuế: **CẦN XÁC NHẬN**.
 - Vai trò ghi trên web: "Đơn vị thi công" — không ghi là chủ đầu tư hay đơn vị phát triển & phân phối.
 - Đã thêm logo vào `public/images/logo-licogi18-full.png` (ảnh gốc lưu `tai-lieu/anh/logo-licogi18-goc.png`), hiển thị ở Footer và nhắc tới trong khối vai trò ở trang `/phap-ly`.
+
+## 16. Bố cục header/footer & trang Giới thiệu (30/11/2026)
+- Header: thêm logo LICOGI 18.3 vào cùng hàng với 2 logo cũ; xóa nền trắng cứng của `logo-anh-thuan-full.png` (chỉ xóa phần nối viền ảnh, giữ khoảng trắng âm trong logo) để hiển thị trong suốt trên nền sáng của header — Footer vẫn giữ khung nền trắng cho logo này vì nền Footer tối (navy) cùng tông với màu logo.
+- Footer: gộp 3 logo thành 1 hàng ngang + 1 đoạn giới thiệu chung (trước đó xếp chồng dọc làm lệch bố cục so với cột Liên hệ/Liên kết). Thêm dòng bản quyền "© {năm} Anh Thuận Group. Website vận hành bởi Anh Thuận Group." — anh Phong xác nhận Anh Thuận Group đứng tên vận hành website.
+- Thêm trang `/gioi-thieu` (mục menu đầu tiên, trước "Vị trí") — giới thiệu Anh Thuận Group, nhắc lại rõ vai trò đơn vị phát triển & phân phối (không phải chủ đầu tư), giúp xác minh thực thể cho SEO/GEO. Năm thành lập, mã số thuế/giấy phép kinh doanh, lịch sử dự án đã làm: còn CẦN XÁC NHẬN.
