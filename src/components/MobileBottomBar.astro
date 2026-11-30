@@ -9,14 +9,16 @@ import { project } from "../data/project";
     href={`https://zalo.me/${project.zalo.replace(/[\s.]/g, "")}`}
     class="flex flex-col items-center justify-center gap-0.5 py-2 text-navy-700 transition-transform active:scale-90"
   >
-    <span class="text-base">💬</span>
+    <img src="/images/icon-zalo.png" alt="" class="h-6 w-6 rounded-md" />
     <span class="text-[11px] font-medium">Zalo</span>
   </a>
   <a
     href={`tel:${project.hotline.replace(/[\s.]/g, "")}`}
     class="flex flex-col items-center justify-center gap-0.5 py-2 text-white bg-amber-600 transition-transform active:scale-90"
   >
-    <span class="text-base">📞</span>
+    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+      <path d="M2.25 4.5A2.25 2.25 0 0 1 4.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.5 1.5 0 0 0-.46 1.826 11.228 11.228 0 0 0 6.572 6.572 1.5 1.5 0 0 0 1.826-.46l.97-1.293a1.125 1.125 0 0 1 1.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 0 1-2.25 2.25H18c-9.665 0-17.25-7.585-17.25-17.25V4.5Z"></path>
+    </svg>
     <span class="text-[11px] font-semibold">Gọi ngay</span>
   </a>
   <a
