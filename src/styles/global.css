@@ -165,6 +165,23 @@
   }
 }
 
+/* Vòng lan tỏa quanh nút gọi nổi — thu hút chú ý vào nút gọi điện */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(220 38 38 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(220 38 38 / 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -172,7 +189,8 @@
     transition: none;
   }
   .fade-up,
-  .animate-drift {
+  .animate-drift,
+  .animate-pulse-ring {
     animation: none;
   }
   .hover-lift:hover {
