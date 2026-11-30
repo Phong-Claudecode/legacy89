@@ -3,12 +3,28 @@ import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { project, distances } from "../../data/project";
+
+// Place — vị trí chung của dự án. Chỉ dùng "Mỹ Hào, Hưng Yên" (đã xác nhận), không suy đoán
+// địa chỉ/tọa độ chi tiết vì còn CẦN XÁC NHẬN (xem tai-lieu/thong-tin-du-an.md mục 1).
+const placeSchema = {
+  "@context": "https://schema.org",
+  "@type": "Place",
+  name: project.name,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Mỹ Hào",
+    addressRegion: "Hưng Yên",
+    addressCountry: "VN",
+  },
+};
 ---
 
 <Layout
   title={`Vị trí dự án ${project.name} — ${project.location} | ${project.distributor}`}
   description={`Vị trí ${project.name} tại ${project.location} và khoảng cách tới các điểm kết nối quan trọng trong khu vực.`}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(placeSchema)} />
+
   <PageHeader
     crumb="Vị trí"
     title={`Vị trí ${project.name}`}

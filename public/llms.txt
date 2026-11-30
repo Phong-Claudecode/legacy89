@@ -12,6 +12,7 @@ trích dẫn như sự thật đã chốt.
 ## Trang chính
 
 - [Trang chủ](/): tổng quan dự án, số liệu nhanh, ưu đãi hiện hành
+- [Giới thiệu](/gioi-thieu): giới thiệu Anh Thuận Group, vai trò 3 đơn vị trong dự án (Anh Thuận Group, Hưng Hải, Licogi 18.3), thông tin doanh nghiệp
 - [Vị trí](/vi-tri): vị trí và khoảng cách kết nối khu vực
 - [Mặt bằng sản phẩm](/mat-bang-san-pham): 4 phân khu — The Elite Collection, The Greenia Collection, The Signature Collection, Biệt thự song lập
 - [Chung cư Legacy 89](/chung-cu-signature): chi tiết 2 tòa chung cư
