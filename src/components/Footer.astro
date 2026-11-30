@@ -3,55 +3,59 @@ import { project } from "../data/project";
 ---
 
 <footer class="bg-navy-900 text-moss-100">
-  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3">
-    <div>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="flex flex-wrap items-center gap-4 mb-4">
       <img
         src="/images/logo-anh-thuan-full.png"
-        alt={project.distributor}
-        class="h-20 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+        alt={`${project.distributor} — ${project.distributorRole}`}
+        class="h-12 w-auto object-contain"
       />
-      <p class="text-sm text-moss-300 mb-6">{project.distributorNote} dự án {project.name}.</p>
-
       <img
         src="/images/logo-legacy89-full.png"
-        alt={project.name}
-        class="h-20 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+        alt={`${project.developerShortName} — ${project.developerRole}`}
+        class="h-12 w-auto object-contain bg-white rounded-lg p-1.5"
       />
-      <p class="text-sm text-moss-300 mb-6">Chủ đầu tư dự án: {project.developerName}.</p>
-
       <img
         src="/images/logo-licogi18-full.png"
-        alt={project.contractorName}
-        class="h-14 w-auto object-contain bg-white rounded-lg p-2 mb-3"
+        alt={`${project.contractorName} — ${project.contractorRole}`}
+        class="h-9 w-auto object-contain bg-white rounded-lg p-1.5"
       />
-      <p class="text-sm text-moss-300">{project.contractorRole}: {project.contractorName}.</p>
     </div>
+    <p class="text-sm text-moss-300 max-w-2xl mb-8">
+      {project.distributorNote} dự án {project.name}, đồng hành cùng chủ đầu tư {project.developerName} và
+      đơn vị thi công {project.contractorName}.
+    </p>
 
-    <div class="text-sm">
-      <p class="text-white font-semibold mb-2">Liên hệ</p>
-      <p>Hotline/Zalo: {project.hotline}</p>
-      <p>Địa chỉ văn phòng: {project.officeAddress}</p>
-    </div>
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="text-sm">
+        <p class="text-white font-semibold mb-2">Liên hệ</p>
+        <p>Hotline/Zalo: {project.hotline}</p>
+        <p>Địa chỉ văn phòng: {project.officeAddress}</p>
+      </div>
 
-    <div class="text-sm">
-      <p class="text-white font-semibold mb-2">Liên kết</p>
-      <nav class="grid grid-cols-2 gap-x-4 gap-y-1.5">
-        <a href="/vi-tri" class="hover:text-champagne-300">Vị trí</a>
-        <a href="/mat-bang-san-pham" class="hover:text-champagne-300">Mặt bằng</a>
-        <a href="/tien-ich" class="hover:text-champagne-300">Tiện ích</a>
-        <a href="/phap-ly" class="hover:text-champagne-300">Pháp lý</a>
-        <a href="/bang-gia-chinh-sach" class="hover:text-champagne-300">Bảng giá</a>
-        <a href="/tien-do" class="hover:text-champagne-300">Tiến độ</a>
-        <a href="/hoi-dap" class="hover:text-champagne-300">Hỏi đáp</a>
-        <a href="/tin-tuc" class="hover:text-champagne-300">Tin tức</a>
-        <a href="/lien-he" class="hover:text-champagne-300">Liên hệ</a>
-      </nav>
+      <div class="text-sm">
+        <p class="text-white font-semibold mb-2">Liên kết</p>
+        <nav class="grid grid-cols-2 gap-x-4 gap-y-1.5 max-w-xs">
+          <a href="/vi-tri" class="hover:text-champagne-300">Vị trí</a>
+          <a href="/mat-bang-san-pham" class="hover:text-champagne-300">Mặt bằng</a>
+          <a href="/tien-ich" class="hover:text-champagne-300">Tiện ích</a>
+          <a href="/phap-ly" class="hover:text-champagne-300">Pháp lý</a>
+          <a href="/bang-gia-chinh-sach" class="hover:text-champagne-300">Bảng giá</a>
+          <a href="/tien-do" class="hover:text-champagne-300">Tiến độ</a>
+          <a href="/hoi-dap" class="hover:text-champagne-300">Hỏi đáp</a>
+          <a href="/tin-tuc" class="hover:text-champagne-300">Tin tức</a>
+          <a href="/lien-he" class="hover:text-champagne-300">Liên hệ</a>
+        </nav>
+      </div>
     </div>
   </div>
   <div class="border-t border-white/10">
-    <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-moss-300">
-      Thông tin trên trang mang tính chất tham khảo, căn cứ theo hợp đồng mua bán và văn bản pháp
-      lý chính thức của dự án.
-    </p>
+    <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 text-xs text-moss-300">
+      <p>
+        Thông tin trên trang mang tính chất tham khảo, căn cứ theo hợp đồng mua bán và văn bản pháp
+        lý chính thức của dự án.
+      </p>
+      <p class="shrink-0">© {new Date().getFullYear()} {project.distributor}. Website vận hành bởi {project.distributor}.</p>
+    </div>
   </div>
 </footer>
