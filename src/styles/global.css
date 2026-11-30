@@ -181,30 +181,6 @@
   animation: ring-pulse 2.4s ease-out infinite;
 }
 
-/* Icon ống nghe rung nhẹ, lặp lại sau một khoảng nghỉ — gợi ý "có cuộc gọi" mà không gây rối mắt */
-@keyframes phone-shake {
-  0%, 92%, 100% {
-    transform: rotate(0deg);
-  }
-  93% {
-    transform: rotate(-15deg);
-  }
-  95% {
-    transform: rotate(13deg);
-  }
-  97% {
-    transform: rotate(-8deg);
-  }
-  99% {
-    transform: rotate(5deg);
-  }
-}
-
-.animate-phone-shake {
-  animation: phone-shake 3.2s ease-in-out infinite;
-  transform-origin: 60% 40%;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -213,8 +189,7 @@
   }
   .fade-up,
   .animate-drift,
-  .pulse-ring-el,
-  .animate-phone-shake {
+  .pulse-ring-el {
     animation: none;
   }
   .pulse-ring-el {

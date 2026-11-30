@@ -5,40 +5,35 @@ import { project } from "../data/project";
 <!--
   Nút liên hệ nổi — chỉ hiện trên desktop/tablet (md trở lên). Mobile đã có thanh đáy cố định
   Zalo/Gọi/Bảng giá (MobileBottomBar.astro) nên ẩn ở đây để tránh trùng lặp.
-  Link Zalo dùng https://zalo.me/{số điện thoại} — khi mở trên máy tính, trang này tự hiển thị
-  mã QR do chính Zalo tạo để quét bằng app Zalo trên điện thoại, nên không cần tự tạo/host ảnh QR.
-  Icon Zalo dùng đúng ảnh logo chính thức anh Phong gửi (public/images/icon-zalo.png, gốc lưu
-  tai-lieu/anh/icon-zalo-goc.png). Icon gọi điện tự vẽ (SVG) theo biểu tượng ống nghe quen thuộc.
-  Vòng sóng lan tỏa nhẹ phía sau để thu hút chú ý, tắt khi trình duyệt bật "giảm hiệu ứng chuyển động".
+  Không dùng link https://zalo.me/{số} trực tiếp trên desktop: đã kiểm tra thực tế, trên máy tính
+  Zalo hiện mã QR ĐĂNG NHẬP TÀI KHOẢN chung chung (không gắn với số của Anh Thuận Group), chứ
+  không phải QR kết bạn. Nên thay bằng cách hiện sẵn ảnh QR kết bạn Zalo thật (anh Phong cung cấp,
+  public/images/qr-zalo.png, gốc lưu tai-lieu/anh/qr-zalo-goc.png) trong khung nổi lên khi rê chuột/
+  bấm vào nút — khách lấy điện thoại quét đúng ảnh này để kết bạn Zalo.
+  Nút gọi điện không đặt ở desktop vì máy tính thường không có ứng dụng xử lý link "tel:" nên
+  không kết nối được cuộc gọi — mobile vẫn gọi được bình thường qua MobileBottomBar.astro.
 -->
-<div class="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-center gap-4">
-  <a
-    href={`https://zalo.me/${project.zalo.replace(/[\s.]/g, "")}`}
-    target="_blank"
-    rel="noopener"
-    title={`Chat Zalo: ${project.zalo}`}
-    class="group relative flex h-16 w-16 items-center justify-center"
-  >
-    <span class="pulse-ring-el absolute inset-0 rounded-full bg-[#0068FF]"></span>
-    <span
-      class="relative flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg shadow-black/25 overflow-hidden group-hover:scale-110 group-active:scale-95 transition-transform duration-200"
+<div class="hidden md:block fixed bottom-6 right-6 z-50">
+  <div class="group relative flex flex-col items-center">
+    <!-- Khung QR hiện khi rê chuột hoặc bấm vào nút (focus-within hỗ trợ bàn phím) -->
+    <div
+      class="absolute bottom-full right-0 mb-3 w-56 rounded-2xl bg-white p-3 shadow-xl shadow-black/20 opacity-0 translate-y-2 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto"
     >
-      <img src="/images/icon-zalo.png" alt="Chat Zalo" class="h-full w-full object-cover" />
-    </span>
-  </a>
+      <img src="/images/qr-zalo.png" alt={`Mã QR kết bạn Zalo ${project.distributor}`} class="w-full rounded-lg" />
+      <p class="text-center text-xs text-moss-600 mt-2">Quét mã bằng Zalo để kết bạn</p>
+    </div>
 
-  <a
-    href={`tel:${project.hotline.replace(/[\s.]/g, "")}`}
-    title={`Gọi: ${project.hotline}`}
-    class="group relative flex h-14 w-14 items-center justify-center"
-  >
-    <span class="pulse-ring-el absolute inset-0 rounded-full bg-red-600" style="animation-delay: 0.6s;"></span>
-    <span
-      class="relative flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-black/25 group-hover:scale-110 group-active:scale-95 transition-transform duration-200"
+    <button
+      type="button"
+      title={`Kết bạn Zalo: ${project.zalo}`}
+      class="relative flex h-16 w-16 items-center justify-center"
     >
-      <svg viewBox="0 0 24 24" class="h-6 w-6 animate-phone-shake" fill="white" aria-hidden="true">
-        <path d="M2.25 4.5A2.25 2.25 0 0 1 4.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.5 1.5 0 0 0-.46 1.826 11.228 11.228 0 0 0 6.572 6.572 1.5 1.5 0 0 0 1.826-.46l.97-1.293a1.125 1.125 0 0 1 1.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 0 1-2.25 2.25H18c-9.665 0-17.25-7.585-17.25-17.25V4.5Z"></path>
-      </svg>
-    </span>
-  </a>
+      <span class="pulse-ring-el absolute inset-0 rounded-full bg-[#0068FF]"></span>
+      <span
+        class="relative flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg shadow-black/25 overflow-hidden group-hover:scale-110 transition-transform duration-200"
+      >
+        <img src="/images/icon-zalo.png" alt="Chat Zalo" class="h-full w-full object-cover" />
+      </span>
+    </button>
+  </div>
 </div>
