@@ -165,21 +165,44 @@
   }
 }
 
-/* Vòng lan tỏa quanh nút gọi nổi — thu hút chú ý vào nút gọi điện */
-@keyframes pulse-ring {
+/* Vòng tròn lan tỏa phía sau nút Zalo/Gọi nổi — thu hút chú ý nhẹ nhàng */
+@keyframes ring-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 12px rgb(220 38 38 / 0);
+    transform: scale(1);
+    opacity: 0.55;
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(220 38 38 / 0);
+    transform: scale(1.8);
+    opacity: 0;
   }
 }
 
-.animate-pulse-ring {
-  animation: pulse-ring 2.2s ease-out infinite;
+.pulse-ring-el {
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+/* Icon ống nghe rung nhẹ, lặp lại sau một khoảng nghỉ — gợi ý "có cuộc gọi" mà không gây rối mắt */
+@keyframes phone-shake {
+  0%, 92%, 100% {
+    transform: rotate(0deg);
+  }
+  93% {
+    transform: rotate(-15deg);
+  }
+  95% {
+    transform: rotate(13deg);
+  }
+  97% {
+    transform: rotate(-8deg);
+  }
+  99% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-phone-shake {
+  animation: phone-shake 3.2s ease-in-out infinite;
+  transform-origin: 60% 40%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -190,8 +213,12 @@
   }
   .fade-up,
   .animate-drift,
-  .animate-pulse-ring {
+  .pulse-ring-el,
+  .animate-phone-shake {
     animation: none;
+  }
+  .pulse-ring-el {
+    display: none;
   }
   .hover-lift:hover {
     transform: none;
