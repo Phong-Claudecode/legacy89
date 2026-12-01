@@ -27,8 +27,11 @@ export const project = {
   officeAddress: "Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên",
   workingHours: "CẦN XÁC NHẬN",
   tagline: "Cùng Chia Sẻ - Cùng Thành Công",
-  foundedYear: "CẦN XÁC NHẬN",
-  taxCode: "CẦN XÁC NHẬN",
+  // Tra cứu mã số thuế trên masothue.com (nguồn Tổng cục Thuế) do anh Phong cung cấp link
+  // 01/12/2026, xem tai-lieu/thong-tin-du-an.md mục 19. Tên công ty + địa chỉ khớp đúng dữ liệu
+  // đã có — "Ngày hoạt động" trên tra cứu là 2017-10-09, lấy năm làm foundedYear.
+  foundedYear: "2017",
+  taxCode: "0901020869",
 };
 
 export const paymentProgress = [

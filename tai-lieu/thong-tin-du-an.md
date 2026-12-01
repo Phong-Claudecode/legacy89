@@ -2,7 +2,7 @@
 
 Quy tắc: mọi số liệu đưa lên web phải lấy từ file này. Chỗ nào ghi `[CẦN XÁC NHẬN]` thì trên web cũng phải để `[CẦN XÁC NHẬN]`, không tự suy đoán hay làm tròn số.
 
-Cập nhật lần cuối: 2026-11-30
+Cập nhật lần cuối: 2026-12-01
 
 ## 1. Thông tin chung
 - Tên dự án: Legacy 89
@@ -55,8 +55,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Hotline/Zalo: 0967.210.888 *(anh Phong cung cấp 29/11/2026 — dùng chung 1 số cho cả Hotline và Zalo)*
 - Email: [CẦN XÁC NHẬN]
 - Tagline công ty (theo logo): "Cùng Chia Sẻ - Cùng Thành Công"
-- Năm thành lập: [CẦN XÁC NHẬN]
-- Mã số thuế / giấy phép kinh doanh: [CẦN XÁC NHẬN]
+- Năm thành lập: 2017 *(ngày hoạt động 09/10/2017 theo tra cứu mã số thuế — xem mục 19)*
+- Mã số thuế: 0901020869 *(xem mục 19)*
 
 ## 9. Quyết định kỹ thuật & thương hiệu đã chốt (27/11/2026)
 - Màu sắc: kết hợp — nền/khối lớn xanh rêu đậm + vàng champagne + trắng ngà; thương hiệu (logo, nút CTA chính, thanh điều hướng) dùng navy + cam theo bộ nhận diện Anh Thuận Group
@@ -125,3 +125,16 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Số liệu thật (phân khu, pháp lý, giá, chính sách) từ chủ đầu tư Hưng Hải: anh Phong dự kiến có trong khoảng **1-2 ngày tới** (từ 30/11/2026) — khi có sẽ cập nhật `src/data/project.ts` và file này, bỏ dần `CẦN XÁC NHẬN`.
 - Bài viết thật cho mục Tin tức: chờ có chính sách bán hàng mới chính thức mới viết (gắn với mốc số liệu ở trên).
 - Deploy thật lên Cloudflare Pages: anh Phong muốn làm trước những phần không ảnh hưởng tới việc cập nhật số liệu sau này — xem trao đổi 30/11/2026: deploy không xung đột với việc cập nhật nội dung sau đó (mỗi lần `git push` lên `main` thì Cloudflare Pages tự build & deploy lại bản mới), nhưng cần cân nhắc rủi ro SEO nếu công cụ tìm kiếm index phải nội dung `CẦN XÁC NHẬN`/dữ liệu mẫu trước khi có số liệu thật — đề xuất bật tạm `noindex` cho tới khi có số liệu thật rồi gỡ ra.
+
+## 19. Xác nhận mã số thuế & năm thành lập Anh Thuận Group (01/12/2026)
+- Theo yêu cầu anh Phong, Claude tìm kiếm công khai thông tin đăng ký kinh doanh của "Anh Thuận Group" — không tìm thấy qua các trang tra cứu doanh nghiệp thông thường (có thể do chưa được các trang này index).
+- Anh Phong gửi trực tiếp link tra cứu: https://masothue.com/0901020869-cong-ty-co-phan-dau-tu-do-thi-anh-thuan-group (dữ liệu nguồn Tổng cục Thuế). Tên công ty và địa chỉ trên trang khớp đúng dữ liệu đã có (`distributorEntity`, `officeAddress`), nên dùng làm nguồn chính thức:
+  - Mã số thuế: **0901020869**
+  - Tên quốc tế: ANH THUAN GROUP URBAN INVESTMENT JOINT STOCK COMPANY
+  - Ngày hoạt động: **09/10/2017** → dùng năm 2017 làm "Năm thành lập"
+  - Người đại diện pháp luật: Trần Ngọc Hân
+  - Tình trạng: Đang hoạt động
+  - Ngành nghề chính: Kinh doanh bất động sản, quyền sử dụng đất thuộc chủ sở hữu, chủ sử dụng hoặc đi thuê
+  - Số điện thoại đăng ký kinh doanh: 0982705866 *(khác với Hotline/Zalo bán hàng 0967.210.888 đang dùng trên web — không đổi Hotline/Zalo, đây là 2 số khác mục đích)*
+- Đã cập nhật `foundedYear` và `taxCode` trong `src/data/project.ts`; hiển thị tại trang `/gioi-thieu`.
+- Lưu ý khi tìm kiếm: phát hiện một dự án khác không liên quan — "Khu đô thị Sen Hồ" (62,6 ha, chủ đầu tư "Công ty CP Phát triển Bất động sản Mỹ Hào") cũng ở Mỹ Hào, Hưng Yên — không phải Legacy 89, không liên quan Hưng Hải hay Anh Thuận Group, tránh nhầm lẫn khi tra cứu sau này.
