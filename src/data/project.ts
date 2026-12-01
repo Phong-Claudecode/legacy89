@@ -25,20 +25,72 @@ export const project = {
   zalo: "0967.210.888",
   email: "CẦN XÁC NHẬN",
   officeAddress: "Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên",
-  workingHours: "CẦN XÁC NHẬN",
+  // Anh Phong cung cấp 01/12/2026 cùng toàn bộ nội dung giới thiệu công ty, xem
+  // tai-lieu/thong-tin-du-an.md mục 20.
+  workingHours: "8h30 – 16h30",
   tagline: "Cùng Chia Sẻ - Cùng Thành Công",
   // Tra cứu mã số thuế trên masothue.com (nguồn Tổng cục Thuế) do anh Phong cung cấp link
   // 01/12/2026, xem tai-lieu/thong-tin-du-an.md mục 19. Tên công ty + địa chỉ khớp đúng dữ liệu
   // đã có — "Ngày hoạt động" trên tra cứu là 2017-10-09, lấy năm làm foundedYear.
   foundedYear: "2017",
   taxCode: "0901020869",
+  // Số lô Anh Thuận Group nhận bàn giao tại Legacy 89, theo đúng 2 cách anh Phong mô tả
+  // (200 lô ~ 65% số lô liền kề & shophouse của dự án) — xem mục 20.
+  lotsDeal: "200 lô — khoảng 65% số lô liền kề & shophouse của dự án",
+  // Cam kết tiến độ xây dựng/bàn giao giữa Anh Thuận Group và Licogi 18.3 — anh Phong cung cấp
+  // 01/12/2026, xem mục 20. Điều kiện cụ thể từng đợt thanh toán vẫn CẦN XÁC NHẬN riêng.
+  handoverCommitment: "Cam kết xây dựng & bàn giao nhà trong 260 ngày kể từ ngày mở bán",
 };
+
+// Lĩnh vực hoạt động của Anh Thuận Group (không chỉ riêng dự án Legacy 89) — anh Phong cung cấp
+// 01/12/2026, xem tai-lieu/thong-tin-du-an.md mục 20.
+export const businessFields = [
+  {
+    title: "Đầu tư và phát triển dự án",
+    description: "Tham gia đầu tư, chuyển nhượng và mua bán các dự án bất động sản tại Hưng Yên.",
+  },
+  {
+    title: "Phân phối và môi giới nhà ở",
+    description:
+      "Phân phối nhà liền kề, shophouse, nhà ở thương mại và nhà ở xã hội. Đội ngũ hỗ trợ khách từ khâu tìm hiểu đến hoàn thiện hồ sơ.",
+  },
+  {
+    title: "Bất động sản công nghiệp",
+    description:
+      "Tư vấn, môi giới và cho thuê đất, nhà xưởng tại các khu công nghiệp trong tỉnh Hưng Yên. Khách hàng gồm doanh nghiệp trong nước và nhà đầu tư nước ngoài.",
+  },
+  {
+    title: "Chuyển nhượng",
+    description: "Kết nối nhu cầu mua bán thứ cấp minh bạch, đúng quy định.",
+  },
+];
+
+// Quy trình "một đầu mối duy nhất" Anh Thuận Group cam kết với khách hàng tại Legacy 89.
+export const serviceSteps = [
+  { title: "Tư vấn và bán hàng trực tiếp", description: "Thông tin rõ ràng, chính sách nhất quán." },
+  { title: "Xây dựng và bàn giao nhà", description: "Thi công bài bản, đúng tiến độ đã cam kết." },
+  { title: "Hỗ trợ thủ tục cấp sổ", description: "Đồng hành cùng khách cho đến khi hoàn tất." },
+];
+
+// Giá trị cốt lõi Anh Thuận Group theo đuổi.
+export const coreValues = [
+  { title: "Minh bạch", description: "Công bố rõ thông tin sản phẩm, giá và tiến độ." },
+  {
+    title: "Đồng hành",
+    description: "Giúp khách hàng hiểu đúng quyết định của mình, không chỉ để bán được một sản phẩm.",
+  },
+  { title: "Cam kết tiến độ", description: "Chịu trách nhiệm đến lúc bàn giao, không dừng lại ở hợp đồng." },
+  { title: "Cùng chia sẻ, cùng thành công", description: "Khách hàng, đối tác và đội ngũ cùng phát triển." },
+];
+
+export const vision =
+  "Trở thành đơn vị bất động sản uy tín hàng đầu Hưng Yên ở cả hai mảng: giúp các gia đình an cư trên mảnh đất mình chọn, và giúp doanh nghiệp tìm được nơi đặt nhà máy phù hợp.";
 
 export const paymentProgress = [
   { step: "Đặt cọc giữ chỗ", note: "CẦN XÁC NHẬN tỷ lệ, điều kiện" },
   { step: "Ký hợp đồng mua bán", note: "CẦN XÁC NHẬN tỷ lệ, thời điểm" },
   { step: "Các đợt thanh toán theo tiến độ", note: "CẦN XÁC NHẬN lịch thanh toán" },
-  { step: "Bàn giao & ra sổ", note: "CẦN XÁC NHẬN điều kiện, thời gian dự kiến" },
+  { step: "Bàn giao & ra sổ", note: `${project.handoverCommitment} — điều kiện ra sổ cụ thể CẦN XÁC NHẬN` },
 ];
 
 export const quickStats = [

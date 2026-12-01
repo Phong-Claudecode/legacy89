@@ -2,16 +2,17 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import { project } from "../../data/project";
+import { project, businessFields, serviceSteps, coreValues, vision } from "../../data/project";
 
 const companyFacts = [
   { label: "Tên pháp nhân", value: project.distributorEntity },
   { label: "Tên thương hiệu", value: project.distributor },
   { label: "Năm thành lập", value: project.foundedYear },
-  { label: "Mã số thuế / giấy phép kinh doanh", value: project.taxCode },
+  { label: "Mã số thuế", value: project.taxCode },
   { label: "Địa chỉ văn phòng", value: project.officeAddress },
   { label: "Hotline/Zalo", value: project.hotline },
   { label: "Email", value: project.email },
+  { label: "Giờ làm việc", value: project.workingHours },
 ];
 ---
 
@@ -36,15 +37,27 @@ const companyFacts = [
         &ldquo;{project.tagline}&rdquo;
       </p>
       <p class="text-sm md:text-base text-moss-700 leading-relaxed">
-        {project.distributor} là {project.distributorRole.toLowerCase()} dự án {project.name} —
-        đã mua lại 200 lô trong dự án và có toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách
-        hàng đối với các lô này. Văn phòng đặt tại {project.location}, đội ngũ tư vấn trực tiếp hỗ
-        trợ khách hàng từ A-Z trong suốt quá trình tìm hiểu, mua bán và nhận bàn giao.
+        {project.distributorEntity} (thành lập năm {project.foundedYear}) hoạt động trong lĩnh vực
+        đầu tư, phát triển, chuyển nhượng dự án và môi giới bất động sản, ở cả mảng nhà ở và bất
+        động sản công nghiệp. Công ty đã gắn bó với thị trường Hưng Yên gần 10 năm — trụ sở chỉ cách
+        dự án {project.name} khoảng 800 m, nên đội ngũ theo sát từng bước của dự án và hỗ trợ khách
+        hàng nhanh, đúng việc.
       </p>
-      <p class="text-xs text-moss-500 mt-4">
-        * Lịch sử hình thành, các dự án đã triển khai và năng lực tài chính của {project.distributor} sẽ
-        được bổ sung khi có tư liệu chính thức từ công ty.
-      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Lĩnh vực hoạt động</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      {businessFields.map((field, i) => (
+        <div
+          class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6"
+          style={`transition-delay: ${i * 80}ms;`}
+        >
+          <p class="font-display text-lg font-semibold text-navy-900 mb-2">{field.title}</p>
+          <p class="text-sm text-moss-700 leading-relaxed">{field.description}</p>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -57,8 +70,9 @@ const companyFacts = [
         <p class="text-champagne-300 text-xs font-semibold uppercase tracking-wide mb-2">{project.distributorRole}</p>
         <p class="font-display text-lg font-semibold mb-2">{project.distributor}</p>
         <p class="text-sm text-moss-100 leading-relaxed">
-          Đã mua lại 200 lô trong dự án, toàn quyền bán hàng, xây dựng, ra sổ, bàn giao cho khách hàng
-          đối với các lô này. Không phải chủ đầu tư chính của toàn bộ dự án.
+          Đã ký kết hợp tác với chủ đầu tư {project.developerShortName}, nhận bàn giao {project.lotsDeal}.
+          Toàn quyền phát triển, kinh doanh số lô này theo đúng quy hoạch đã duyệt. Không phải chủ
+          đầu tư chính của toàn bộ dự án.
         </p>
       </div>
       <div class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6" style="transition-delay: 80ms;">
@@ -69,9 +83,51 @@ const companyFacts = [
       <div class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6" style="transition-delay: 160ms;">
         <p class="text-moss-700 text-xs font-semibold uppercase tracking-wide mb-2">{project.contractorRole}</p>
         <p class="font-display text-lg font-semibold text-navy-900 mb-2">{project.contractorName}</p>
-        <p class="text-sm text-moss-700 leading-relaxed">Đơn vị thi công hợp tác cùng {project.distributor} tại dự án {project.name}.</p>
+        <p class="text-sm text-moss-700 leading-relaxed">
+          Thi công hợp tác cùng {project.distributor} tại dự án {project.name}. {project.handoverCommitment}.
+        </p>
       </div>
     </div>
+
+    <div class="reveal mt-8 rounded-2xl border border-moss-200 p-6 md:p-8">
+      <p class="font-display text-lg font-semibold text-navy-900 mb-1">Một đầu mối duy nhất</p>
+      <p class="text-sm text-moss-600 mb-5">Khách hàng chỉ làm việc với Anh Thuận Group trong suốt quá trình.</p>
+      <div class="grid md:grid-cols-3 gap-5">
+        {serviceSteps.map((step, i) => (
+          <div class="flex gap-3">
+            <span class="shrink-0 h-7 w-7 rounded-full bg-amber-600 text-white text-sm font-semibold flex items-center justify-center">
+              {i + 1}
+            </span>
+            <div>
+              <p class="font-semibold text-navy-900 text-sm md:text-base">{step.title}</p>
+              <p class="text-sm text-moss-600 mt-0.5">{step.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+    <h2 class="section-mark font-display text-2xl font-semibold text-navy-900 mb-5">Giá trị chúng tôi theo đuổi</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      {coreValues.map((item, i) => (
+        <div
+          class="reveal hover-lift rounded-2xl bg-moss-100 border border-moss-200 p-6"
+          style={`transition-delay: ${i * 80}ms;`}
+        >
+          <p class="font-display text-lg font-semibold text-navy-900 mb-2">{item.title}</p>
+          <p class="text-sm text-moss-700 leading-relaxed">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 pb-12 md:pb-16 text-center">
+    <p class="text-champagne-600 text-xs font-semibold uppercase tracking-wide mb-3">Tầm nhìn</p>
+    <p class="reveal font-display text-xl md:text-2xl font-semibold text-navy-900 leading-snug">
+      &ldquo;{vision}&rdquo;
+    </p>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">

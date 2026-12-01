@@ -138,3 +138,16 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
   - Số điện thoại đăng ký kinh doanh: 0982705866 *(khác với Hotline/Zalo bán hàng 0967.210.888 đang dùng trên web — không đổi Hotline/Zalo, đây là 2 số khác mục đích)*
 - Đã cập nhật `foundedYear` và `taxCode` trong `src/data/project.ts`; hiển thị tại trang `/gioi-thieu`.
 - Lưu ý khi tìm kiếm: phát hiện một dự án khác không liên quan — "Khu đô thị Sen Hồ" (62,6 ha, chủ đầu tư "Công ty CP Phát triển Bất động sản Mỹ Hào") cũng ở Mỹ Hào, Hưng Yên — không phải Legacy 89, không liên quan Hưng Hải hay Anh Thuận Group, tránh nhầm lẫn khi tra cứu sau này.
+
+## 20. Nội dung giới thiệu đầy đủ Anh Thuận Group (01/12/2026)
+Anh Phong gửi trực tiếp toàn bộ nội dung "Về Anh Thuận Group" để đăng trang `/gioi-thieu`. Tóm tắt các điểm đã đưa lên web:
+- Tên gọi khác: công ty còn được biết đến là "Anh Thuận Land" (tên cũ, xem mục 13 — web vẫn hiển thị "Anh Thuận Group" là tên chính thức, không đổi lại).
+- Gắn bó với thị trường Hưng Yên gần 10 năm (khớp với năm thành lập 2017 ở mục 19); trụ sở cách dự án Legacy 89 khoảng 800 m.
+- 4 lĩnh vực hoạt động: (1) Đầu tư và phát triển dự án, (2) Phân phối và môi giới nhà ở, (3) Bất động sản công nghiệp (tư vấn/môi giới/cho thuê đất, nhà xưởng KCN, khách hàng gồm cả nhà đầu tư nước ngoài), (4) Chuyển nhượng thứ cấp.
+- Tại Legacy 89: đã ký hợp tác với chủ đầu tư Hưng Hải, **nhận bàn giao 65% số lô liền kề và shophouse của dự án** — khớp với số liệu "200 lô" đã có trước đó (ghi gộp cả 2 cách diễn đạt trong `project.lotsDeal`).
+- Hợp tác với Licogi 18.3: **cam kết xây dựng & bàn giao nhà trong 260 ngày kể từ ngày mở bán** (`project.handoverCommitment`) — đã đưa vào bước "Bàn giao & ra sổ" ở `paymentProgress` (trang Bảng giá & chính sách). Điều kiện ra sổ cụ thể vẫn CẦN XÁC NHẬN riêng.
+- Quy trình "một đầu mối duy nhất": tư vấn & bán hàng trực tiếp → xây dựng & bàn giao nhà → hỗ trợ thủ tục cấp sổ.
+- 4 giá trị cốt lõi: Minh bạch, Đồng hành, Cam kết tiến độ, Cùng chia sẻ — cùng thành công.
+- Tầm nhìn: trở thành đơn vị BĐS uy tín hàng đầu Hưng Yên ở cả mảng nhà ở và BĐS công nghiệp.
+- Giờ làm việc: **8h30 – 16h30** — đã bỏ CẦN XÁC NHẬN ở `project.workingHours`, hiển thị tại `/gioi-thieu` và `/lien-he`.
+- Đã thêm các export mới trong `src/data/project.ts`: `businessFields`, `serviceSteps`, `coreValues`, `vision`, và field `lotsDeal`/`handoverCommitment` trong `project`. Trang `/gioi-thieu` viết lại gần như toàn bộ để phản ánh nội dung này.
