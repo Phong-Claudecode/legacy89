@@ -37,7 +37,7 @@ const faqSchema = {
         >
           <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-semibold text-charcoal text-sm md:text-base">
             {item.q}
-            <span class="text-moss-400 group-open:rotate-45 transition-transform duration-300 text-lg leading-none">+</span>
+            <span aria-hidden="true" class="text-moss-400 group-open:rotate-45 transition-transform duration-300 text-lg leading-none">+</span>
           </summary>
           <p class="mt-2 text-sm text-moss-700">{item.a}</p>
         </details>
