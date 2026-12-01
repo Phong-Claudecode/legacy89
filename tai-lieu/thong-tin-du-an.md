@@ -53,7 +53,8 @@ Tên tiện ích theo nguồn ngoài (mục 11), chưa xác nhận diện tích 
 - Tên hiển thị: Anh Thuận Group (đổi từ "Anh Thuận Land" ngày 28/11/2026, xem mục 13)
 - Địa chỉ văn phòng: Tòa nhà Anh Thuận, 218 KĐT Phúc Thành, Phường Mỹ Hào, Hưng Yên *(anh Phong cung cấp 29/11/2026)*
 - Hotline/Zalo: 0967.210.888 *(anh Phong cung cấp 29/11/2026 — dùng chung 1 số cho cả Hotline và Zalo)*
-- Email: [CẦN XÁC NHẬN]
+- Email: admin.anhthuangroup@gmail.com *(anh Phong cung cấp 01/12/2026)*
+- Giờ làm việc: 8h00 – 17h30 *(anh Phong cung cấp 01/12/2026, sửa lại cùng ngày từ "8h30–16h30")*
 - Tagline công ty (theo logo): "Cùng Chia Sẻ - Cùng Thành Công"
 - Năm thành lập: 2017 *(ngày hoạt động 09/10/2017 theo tra cứu mã số thuế — xem mục 19)*
 - Mã số thuế: 0901020869 *(xem mục 19)*
@@ -151,3 +152,8 @@ Anh Phong gửi trực tiếp toàn bộ nội dung "Về Anh Thuận Group" đ�
 - Tầm nhìn: trở thành đơn vị BĐS uy tín hàng đầu Hưng Yên ở cả mảng nhà ở và BĐS công nghiệp.
 - Giờ làm việc: **8h30 – 16h30** — đã bỏ CẦN XÁC NHẬN ở `project.workingHours`, hiển thị tại `/gioi-thieu` và `/lien-he`.
 - Đã thêm các export mới trong `src/data/project.ts`: `businessFields`, `serviceSteps`, `coreValues`, `vision`, và field `lotsDeal`/`handoverCommitment` trong `project`. Trang `/gioi-thieu` viết lại gần như toàn bộ để phản ánh nội dung này.
+
+## 21. Sửa lại số lô, email, giờ làm việc (01/12/2026)
+- Theo yêu cầu anh Phong: bỏ hẳn số tuyệt đối "200 lô" ở mọi nơi trên web (Header/Footer/trang chủ/Mặt bằng/Pháp lý/Hỏi đáp/Giới thiệu), chỉ còn ghi theo tỷ lệ **"khoảng 65% số lô liền kề & shophouse của dự án"** — cập nhật `project.lotsDeal` (dùng chung 1 biến nên sửa 1 chỗ, áp dụng toàn site).
+- Email chính thức: **admin.anhthuangroup@gmail.com** — hết CẦN XÁC NHẬN.
+- Giờ làm việc sửa lại: **8h00 – 17h30** (trước đó ghi nhầm "8h30–16h30" ở mục 20).
